@@ -1,6 +1,10 @@
-const {DEFAULTS,db,cleanConfig,cleanVagas,send,bodyOf,wrap,requireAuth}=require('../lib/core');
+/* GET/PUT do conteúdo. admin: tudo. vagas: somente as vagas. */
+const {DEFAULTS,db,cleanConfig,cleanVagas,cleanBanners,send,bodyOf,wrap,auth}=require('../lib/core');
 module.exports=wrap(['GET','PUT'],async(req,res)=>{
- const s=requireAuth(req,req.method==='PUT');
- if(req.method==='GET'){const d=(await db.get('site'))||DEFAULTS;return send(res,200,{config:d.config,vagas:d.vagas||[],csrf:s.c})}
- const b=bodyOf(req),config=cleanConfig(b.config),vagas=cleanVagas(b.vagas);
- await db.set('site',{config,vagas});send(res,200,{ok:true,config,vagas})});
+ const {user,csrf}=await auth(req,{mutating:req.method==='PUT'});
+ const cur=(await db.get('site'))||DEFAULTS,isAdmin=user.role==='admin';
+ if(req.method==='GET')return send(res,200,Object.assign({usuario:user.usuario,role:user.role,csrf,vagas:cur.vagas||[]},isAdmin?{config:cur.config,banners:cur.banners||[]}:{}));
+ const b=bodyOf(req),vagas=cleanVagas(b.vagas);
+ const next={config:isAdmin?cleanConfig(b.config):cur.config,banners:isAdmin?cleanBanners(b.banners):(cur.banners||[]),vagas};
+ await db.set('site',next);
+ send(res,200,Object.assign({ok:true,vagas},isAdmin?{config:next.config,banners:next.banners}:{}))});

@@ -1,71 +1,119 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Admin | CAMP Goiânia</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Admin | CAMP Goiânia</title>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--accent:#204F65;--ink:#12123F;--mut:#5F6480;--line:#E3E6F3}*{box-sizing:border-box}
 body{margin:0;background:#F3F5FA;font:400 15px/1.6 'Open Sans',sans-serif;color:var(--mut)}
-header{background:#14144F;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font:700 20px Quicksand,sans-serif;margin:0}header a,header button{color:#E9BE6B;background:none;border:0;font:600 14px 'Open Sans';cursor:pointer;text-decoration:none;margin-left:16px}
-main{max-width:920px;margin:0 auto;padding:26px 20px 90px}
-.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.tab{border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:9px;padding:9px 18px;font:700 14px 'Open Sans';cursor:pointer}.tab.on{background:var(--accent);color:#fff}
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-.box h2{font:700 18px Quicksand,sans-serif;color:var(--ink);margin:0 0 4px}.hint{font-size:13px;margin:0 0 16px}
+header{background:#14144F;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font:700 19px Quicksand,sans-serif;margin:0}header a,header button{color:#E9BE6B;background:none;border:0;font:600 14px 'Open Sans';cursor:pointer;text-decoration:none;margin-left:14px}
+main{max-width:960px;margin:0 auto;padding:24px 20px 100px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:9px;padding:9px 16px;font:700 14px 'Open Sans';cursor:pointer}.tab.on{background:var(--accent);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.box h2{font:700 18px Quicksand,sans-serif;color:var(--ink);margin:0 0 4px}.hint{font-size:13px;margin:0 0 14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:4px}small{display:block;font-weight:400;color:var(--mut);margin-top:3px}
-input[type=text],input[type=url],input[type=password]{width:100%;border:1px solid #CBD2E3;border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink)}
-input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-.btn{border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:10px 18px;font:700 14px 'Open Sans';cursor:pointer}
-.btn.o{background:#fff;color:var(--accent)}.btn.d{background:#fff;border-color:#C0392B;color:#C0392B}
-.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}.bar label{display:flex;gap:8px;align-items:center;margin:0}.bar div{display:flex;gap:8px}
-.save{position:sticky;bottom:0;background:#F3F5FA;padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=url],input[type=password],input[type=number],select{width:100%;border:1px solid #CBD2E3;border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.btn{border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;font:700 14px 'Open Sans';cursor:pointer}
+.btn.o{background:#fff;color:var(--accent)}.btn.d{background:#fff;border-color:#C0392B;color:#C0392B}.btn.s{padding:6px 12px;font-size:13px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}.bar label{display:flex;gap:8px;align-items:center;margin:0}.bar div{display:flex;gap:8px;flex-wrap:wrap}
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
 #msg{font-weight:700}.ok{color:#15803D}.er{color:#C0392B}
-#login{max-width:380px;margin:12vh auto;padding:0 20px}
-[hidden]{display:none!important}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
+#login{max-width:420px;margin:9vh auto;padding:0 20px}[hidden]{display:none!important}
+.prev{aspect-ratio:3/1;border:2px dashed #CBD2E3;border-radius:10px;display:grid;place-items:center;color:var(--mut);font-size:13px;overflow:hidden;background:#F7F8FC}
+.prev.m{aspect-ratio:1/1;max-width:200px}.prev img{width:100%;height:100%;object-fit:cover}
+.qrbox{text-align:center;margin:10px 0}.qrbox svg{border:1px solid var(--line);border-radius:12px;max-width:100%}
+code{background:#EEF1F8;padding:2px 6px;border-radius:6px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#EAF1F5;color:var(--accent)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.prev{aspect-ratio:3/1}th:nth-child(4),td:nth-child(4){display:none}}
 </style></head><body>
-<div id="login" hidden><div class="box"><h2>Admin do site</h2><p class="hint">Entre com a senha para editar o site.</p>
-<form id="lf"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required><p id="le" class="er" style="margin:10px 0 0"></p><button class="btn" style="margin-top:14px;width:100%">Entrar</button></form></div></div>
+<div id="login" hidden><div class="box">
+<h2>Admin do site</h2>
+<form id="f1"><p class="hint">Entre com seu usuário e senha.</p><label for="u">Usuário</label><input id="u" type="text" autocomplete="username" required><div style="height:10px"></div><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+<p class="er" id="e1" style="margin:10px 0 0"></p><button class="btn" style="margin-top:12px;width:100%">Continuar</button></form>
+<form id="f2" hidden><p class="hint">Digite o código de 6 dígitos do seu aplicativo autenticador (Google Authenticator, Microsoft Authenticator, Authy…).</p><label for="c2">Código do aplicativo</label><input id="c2" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required style="font-size:22px;letter-spacing:6px;text-align:center">
+<p class="er" id="e2" style="margin:10px 0 0"></p><button class="btn" style="margin-top:12px;width:100%">Entrar</button></form>
+<form id="f3" hidden><p class="hint"><b>Primeiro acesso: ative a verificação em duas etapas.</b> No aplicativo autenticador, escolha “adicionar conta” e leia o QR Code abaixo.</p><div class="qrbox" id="qr"></div>
+<p class="hint">Sem câmera? Digite esta chave no aplicativo: <code id="sec"></code></p><label for="c3">Código gerado pelo aplicativo</label><input id="c3" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required style="font-size:22px;letter-spacing:6px;text-align:center">
+<p class="er" id="e3" style="margin:10px 0 0"></p><button class="btn" style="margin-top:12px;width:100%">Ativar e entrar</button></form>
+</div></div>
 <div id="app" hidden>
-<header><h1>Admin · CAMP Goiânia</h1><div><a href="index.html" target="_blank">Ver site ↗</a><button id="out">Sair</button></div></header>
-<main>
-<div class="tabs"><button class="tab on" data-t="cfg">Configurações do site</button><button class="tab" data-t="vag">Vagas</button><button class="tab" data-t="pw">Alterar senha</button></div>
+<header><h1>Admin · CAMP Goiânia</h1><div><span id="who" style="font-size:13px;color:#C9CDF0"></span><a href="/inicio" target="_blank" rel="noopener">Ver site ↗</a><button id="out">Sair</button></div></header>
+<main><div class="tabs" id="tabs"></div>
 
-<div id="t-cfg"><div class="box"><h2>Inscrições do SCFV</h2><p class="hint">Aparece na home, na página do SCFV e no botão "Inscrições Abertas".</p><div class="row">
+<section id="t-ban" hidden><div class="box" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2>Banners do carrossel (página inicial)</h2><p class="hint" style="margin:0">Alinhados à largura do logotipo. Tamanhos ideais: <b>Desktop 1800×600 px (3:1)</b> · <b>Celular 1000×1000 px (1:1)</b>. As imagens são otimizadas automaticamente. Sem imagem de celular, usa-se a do desktop.</p></div><button class="btn" id="addb">+ Novo banner</button></div><div id="bl"></div></section>
+
+<section id="t-cfg" hidden><div class="box"><h2>Inscrições do SCFV</h2><p class="hint">Aparece na home, na página do SCFV e no botão “Inscrições Abertas”.</p><div class="row">
 <div><label>Prazo das inscrições</label><input type="text" data-c="prazoInscricao" placeholder="Ex.: 31/03/2027"></div>
 <div><label>Link do formulário online (opcional)</label><input type="url" data-c="inscricaoUrl" placeholder="https://..."><small>Se vazio, o botão abre o WhatsApp geral.</small></div></div></div>
-<div class="box"><h2>Redes sociais</h2><p class="hint">Deixe em branco para esconder o ícone.</p><div class="row">
-<div><label>Instagram</label><input type="url" data-c="instagram" placeholder="https://www.instagram.com/..."></div>
-<div><label>Facebook</label><input type="url" data-c="facebook" placeholder="https://www.facebook.com/..."></div></div></div>
-<div class="box"><h2>Contatos</h2><p class="hint">WhatsApp somente com números: 55 + DDD + número.</p><div class="row">
-<div><label>WhatsApp de vendas (Contrate um Aprendiz)</label><input type="text" data-c="whatsappVendas" placeholder="5562999999999"></div>
-<div><label>WhatsApp geral (contato e inscrições)</label><input type="text" data-c="whatsappGeral" placeholder="5562999999999"></div>
-<div><label>Telefone fixo (exibido no site)</label><input type="text" data-c="telefone" placeholder="(62) 3225-2331"></div></div></div></div>
+<div class="box"><h2>Redes sociais</h2><p class="hint">Deixe em branco para esconder o ícone.</p><div class="row"><div><label>Instagram</label><input type="url" data-c="instagram" placeholder="https://www.instagram.com/..."></div><div><label>Facebook</label><input type="url" data-c="facebook" placeholder="https://www.facebook.com/..."></div></div></div>
+<div class="box"><h2>Contatos</h2><p class="hint">WhatsApp somente com números: 55 + DDD + número.</p><div class="row"><div><label>WhatsApp de vendas (Contrate um Aprendiz)</label><input type="text" data-c="whatsappVendas" placeholder="5562999999999"></div><div><label>WhatsApp geral (contato e inscrições)</label><input type="text" data-c="whatsappGeral" placeholder="5562999999999"></div><div><label>Telefone fixo (exibido no site)</label><input type="text" data-c="telefone" placeholder="(62) 3225-2331"></div></div></div></section>
 
-<div id="t-vag" hidden><div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Vagas de Jovem Aprendiz</h2><p class="hint" style="margin:0">Vagas desmarcadas em "ativa" ficam escondidas do site.</p></div><button class="btn" id="add">+ Nova vaga</button></div><div id="list"></div></div>
+<section id="t-vag" hidden><div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Vagas de Jovem Aprendiz</h2><p class="hint" style="margin:0">Vagas desmarcadas em “ativa” ficam escondidas do site.</p></div><button class="btn" id="addv">+ Nova vaga</button></div><div id="vl"></div></section>
 
-<div id="t-pw" hidden><div class="box"><h2>Alterar senha</h2><p class="hint">Use 8 caracteres ou mais.</p><form id="pf" class="row"><div><label>Senha atual</label><input type="password" id="p0" autocomplete="current-password" required></div><div><label>Nova senha</label><input type="password" id="p1" autocomplete="new-password" minlength="8" required></div><div class="full"><button class="btn">Alterar senha</button></div></form></div></div>
+<section id="t-usr" hidden><div class="box"><h2>Novo usuário</h2><p class="hint"><b>Administrador</b> altera tudo. <b>Vagas</b> altera somente as vagas. No primeiro acesso, o usuário cadastra o próprio 2FA.</p>
+<form id="fu" class="row"><div><label>Usuário (e-mail ou nome)</label><input type="text" id="nu" required placeholder="maria@camp.org.br"></div><div><label>Perfil</label><select id="nr"><option value="vagas">Vagas (somente vagas)</option><option value="admin">Administrador (tudo)</option></select></div>
+<div><label>Senha inicial (mín. 8 caracteres)</label><input type="password" id="np" required autocomplete="new-password"></div><div style="align-self:end"><button class="btn">Criar usuário</button></div></form></div>
+<div class="box"><h2>Usuários</h2><table><thead><tr><th>Usuário</th><th>Perfil</th><th>2FA</th><th></th></tr></thead><tbody id="ul"></tbody></table></div></section>
 
-<div class="save" id="savebar"><button class="btn" id="save">Salvar e publicar no site</button><span id="msg"></span></div>
-</main></div>
+<section id="t-me" hidden><div class="box"><h2>Alterar minha senha</h2><p class="hint">Use 8 caracteres ou mais.</p><form id="fp" class="row"><div><label>Senha atual</label><input type="password" id="p0" autocomplete="current-password" required></div><div><label>Nova senha</label><input type="password" id="p1" autocomplete="new-password" minlength="8" required></div><div class="full"><button class="btn">Alterar senha</button></div></form></div></section>
+</main>
+<div class="save" id="savebar"><button class="btn" id="save">Salvar e publicar no site</button><span id="msg"></span></div></div>
+<script src="/assets/qr.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={config:{},vagas:[],csrf:''};
+let S={config:{},banners:[],vagas:[],csrf:'',role:'',usuario:''},ticket='',tab='';
 async function api(path,method,data){const r=await fetch(path,{method:method||'GET',headers:Object.assign({'Content-Type':'application/json'},S.csrf?{'X-CSRF-Token':S.csrf}:{}),body:data?JSON.stringify(data):undefined,credentials:'same-origin'});
  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.erro||'Erro '+r.status),{status:r.status});return j}
 function msg(t,ok){const m=$('msg');m.textContent=t;m.className=ok?'ok':'er';if(ok)setTimeout(()=>{if(m.textContent===t)m.textContent=''},4000)}
-const F=[['empresa','Nome da empresa'],['titulo','Título da vaga'],['area','Área (etiqueta)'],['local','Local'],['carga','Carga horária'],['link','Link do botão "Candidatar-se" (https://...)','full']];
+/* ---------- login ---------- */
+const step=n=>['f1','f2','f3'].forEach((f,i)=>$(f).hidden=i!==n);
+$('f1').onsubmit=async e=>{e.preventDefault();$('e1').textContent='';try{const r=await api('/api/login','POST',{usuario:$('u').value,senha:$('pw').value});ticket=r.ticket;$('pw').value='';
+ if(r.etapa==='configurar'){$('qr').innerHTML=QR.svg(r.uri,210);$('sec').textContent=r.secret.replace(/(.{4})/g,'$1 ').trim();step(2);$('c3').focus()}else{step(1);$('c2').focus()}}catch(x){$('e1').textContent=x.message}};
+const code2=(id,eid)=>async e=>{e.preventDefault();$(eid).textContent='';try{await api('/api/login2','POST',{ticket,codigo:$(id).value});$(id).value='';load()}catch(x){$(eid).textContent=x.message;if(/expirado/i.test(x.message))step(0)}};
+$('f2').onsubmit=code2('c2','e2');$('f3').onsubmit=code2('c3','e3');
+/* ---------- carregamento e abas ---------- */
+const TABS={ban:'Banners',cfg:'Configurações do site',vag:'Vagas',usr:'Usuários',me:'Minha conta'};
+async function load(){try{const d=await api('/api/admin/data');S=Object.assign(S,{config:{},banners:[]},d);$('login').hidden=true;$('app').hidden=false;
+ $('who').textContent=S.usuario+' · '+(S.role==='admin'?'Administrador':'Vagas');
+ const list=S.role==='admin'?['ban','cfg','vag','usr','me']:['vag','me'];$('tabs').innerHTML=list.map(k=>'<button class="tab" data-t="'+k+'">'+TABS[k]+'</button>').join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));show(list[0]);draw();if(S.role==='admin')users()}catch(e){$('app').hidden=true;$('login').hidden=false;step(0)}}
+function show(k){tab=k;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));['ban','cfg','vag','usr','me'].forEach(x=>$('t-'+x).hidden=x!==k);$('savebar').hidden=!['ban','cfg','vag'].includes(k);msg('')}
+$('out').onclick=async()=>{try{await api('/api/logout','POST',{})}catch(e){}location.reload()};
+/* ---------- desenho ---------- */
+const VF=[['empresa','Nome da empresa'],['titulo','Título da vaga'],['area','Área (etiqueta)'],['local','Local'],['carga','Carga horária'],['link','Link do botão "Candidatar-se" (https://...)','full']];
+function prev(url,cls){return '<div class="prev '+cls+'">'+(url?'<img src="'+esc(url)+'" alt="">':'Sem imagem')+'</div>'}
 function draw(){document.querySelectorAll('[data-c]').forEach(i=>i.value=S.config[i.dataset.c]||'');
- $('list').innerHTML=S.vagas.length?S.vagas.map((v,i)=>'<div class="box"><div class="row">'+F.map(f=>'<div class="'+(f[2]||'')+'"><label>'+f[1]+'</label><input type="'+(f[0]=='link'?'url':'text')+'" data-i="'+i+'" data-k="'+f[0]+'" value="'+esc(v[f[0]])+'"></div>').join('')+'</div><div class="bar"><label><input type="checkbox" data-i="'+i+'" data-k="ativa" '+(v.ativa!==false?'checked':'')+'> Vaga ativa (visível no site)</label><div><button class="btn o" data-a="up" data-i="'+i+'">↑</button><button class="btn o" data-a="dn" data-i="'+i+'">↓</button><button class="btn d" data-a="del" data-i="'+i+'">Excluir</button></div></div></div>').join(''):'<div class="box">Nenhuma vaga. Clique em “+ Nova vaga”.</div>'}
-async function load(){try{S=Object.assign(S,await api('api/admin/data'));$('login').hidden=true;$('app').hidden=false;draw()}catch(e){$('app').hidden=true;$('login').hidden=false}}
-$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{await api('api/login','POST',{senha:$('pw').value});$('pw').value='';load()}catch(x){$('le').textContent=x.message}};
-$('out').onclick=async()=>{try{await api('api/logout','POST',{})}catch(e){}location.reload()};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));['cfg','vag','pw'].forEach(k=>$('t-'+k).hidden=k!==b.dataset.t);$('savebar').hidden=b.dataset.t==='pw';msg('')});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c)S.config[t.dataset.c]=t.value;else if(t.dataset.k)S.vagas[t.dataset.i][t.dataset.k]=t.type=='checkbox'?t.checked:t.value});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,v=S.vagas;
- if(b.dataset.a=='del'){if(confirm('Excluir esta vaga?'))v.splice(i,1)}else if(b.dataset.a=='up'&&i>0)[v[i-1],v[i]]=[v[i],v[i-1]];else if(b.dataset.a=='dn'&&i<v.length-1)[v[i+1],v[i]]=[v[i],v[i+1]];draw()});
-$('add').onclick=()=>{S.vagas.unshift({id:Date.now(),empresa:'',titulo:'',area:'',local:'Goiânia, GO',carga:'',link:'',ativa:true});draw()};
-$('save').onclick=async()=>{msg('Salvando…',true);try{const r=await api('api/admin/data','PUT',{config:S.config,vagas:S.vagas});S.config=r.config;S.vagas=r.vagas;draw();msg('Salvo! O site já está atualizado.',true)}catch(e){if(e.status===401){location.reload()}else msg(e.message,false)}};
-$('pf').onsubmit=async e=>{e.preventDefault();try{await api('api/admin/password','POST',{atual:$('p0').value,nova:$('p1').value});$('p0').value=$('p1').value='';alert('Senha alterada!')}catch(x){alert(x.message)}};
+ $('vl').innerHTML=S.vagas.length?S.vagas.map((v,i)=>'<div class="box"><div class="row">'+VF.map(f=>'<div class="'+(f[2]||'')+'"><label>'+f[1]+'</label><input type="'+(f[0]=='link'?'url':'text')+'" data-v="'+i+'" data-k="'+f[0]+'" value="'+esc(v[f[0]])+'"></div>').join('')+'</div><div class="bar"><label><input type="checkbox" data-v="'+i+'" data-k="ativa" '+(v.ativa!==false?'checked':'')+'> Vaga ativa (visível no site)</label><div><button class="btn o s" data-va="up" data-i="'+i+'">↑</button><button class="btn o s" data-va="dn" data-i="'+i+'">↓</button><button class="btn d s" data-va="del" data-i="'+i+'">Excluir</button></div></div></div>').join(''):'<div class="box">Nenhuma vaga. Clique em “+ Nova vaga”.</div>';
+ $('bl').innerHTML=S.role==='admin'?(S.banners.length?S.banners.map((b,i)=>'<div class="box"><div class="row"><div><label>Imagem Desktop (1800×600)</label>'+prev(b.desktop,'')+'<div class="bar"><div><label class="btn o s" style="margin:0">Enviar imagem<input type="file" accept="image/*" hidden data-up="desktop" data-i="'+i+'"></label>'+(b.desktop?'<button class="btn d s" data-ba="cd" data-i="'+i+'">Remover</button>':'')+'</div></div><input type="url" placeholder="ou cole o endereço https://..." data-b="'+i+'" data-k="desktop" value="'+esc(b.desktop)+'" style="margin-top:8px"></div>'+
+ '<div><label>Imagem Celular (1000×1000) — opcional</label>'+prev(b.mobile,'m')+'<div class="bar"><div><label class="btn o s" style="margin:0">Enviar imagem<input type="file" accept="image/*" hidden data-up="mobile" data-i="'+i+'"></label>'+(b.mobile?'<button class="btn d s" data-ba="cm" data-i="'+i+'">Remover</button>':'')+'</div></div><input type="url" placeholder="ou cole o endereço https://..." data-b="'+i+'" data-k="mobile" value="'+esc(b.mobile)+'" style="margin-top:8px"></div>'+
+ '<div class="full"><label>Texto alternativo (descreva o banner — ajuda no SEO e na acessibilidade)</label><input type="text" data-b="'+i+'" data-k="alt" value="'+esc(b.alt)+'"></div><div class="full"><label>Link ao clicar (opcional: https://... ou /vagas-jovem-aprendiz)</label><input type="text" data-b="'+i+'" data-k="link" value="'+esc(b.link)+'"></div></div>'+
+ '<div class="bar"><label><input type="checkbox" data-b="'+i+'" data-k="ativo" '+(b.ativo!==false?'checked':'')+'> Banner ativo</label><div><button class="btn o s" data-ba="up" data-i="'+i+'">↑</button><button class="btn o s" data-ba="dn" data-i="'+i+'">↓</button><button class="btn d s" data-ba="del" data-i="'+i+'">Excluir</button></div></div></div>').join(''):'<div class="box">Nenhum banner. Clique em “+ Novo banner”.</div>'):''}
+document.addEventListener('input',e=>{const t=e.target,v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.c)S.config[t.dataset.c]=v;else if(t.dataset.v!==undefined)S.vagas[t.dataset.v][t.dataset.k]=v;else if(t.dataset.b!==undefined)S.banners[t.dataset.b][t.dataset.k]=v});
+const mv=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]};
+$('vl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.va)return;const i=+b.dataset.i;if(b.dataset.va==='del'){if(confirm('Excluir esta vaga?'))S.vagas.splice(i,1)}else mv(S.vagas,i,b.dataset.va==='up'?-1:1);draw()});
+$('bl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.ba)return;const i=+b.dataset.i,a=b.dataset.ba;if(a==='del'){if(confirm('Excluir este banner?'))S.banners.splice(i,1)}else if(a==='cd')S.banners[i].desktop='';else if(a==='cm')S.banners[i].mobile='';else mv(S.banners,i,a==='up'?-1:1);draw()});
+$('addv').onclick=()=>{S.vagas.unshift({id:Date.now(),empresa:'',titulo:'',area:'',local:'Goiânia, GO',carga:'',link:'',ativa:true});draw()};
+$('addb').onclick=()=>{S.banners.push({id:Date.now(),desktop:'',mobile:'',alt:'',link:'',ativo:true});draw()};
+/* ---------- upload de imagem (redimensiona no navegador) ---------- */
+function resize(file,maxW){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);b?ok(b):no(new Error('Falha ao processar a imagem'))},'image/jpeg',.85)};im.onerror=()=>no(new Error('Arquivo de imagem inválido'));im.src=u})}
+$('bl').addEventListener('change',async e=>{const t=e.target;if(!t.dataset.up||!t.files[0])return;const i=+t.dataset.i;msg('Enviando imagem…',true);
+ try{const b=await resize(t.files[0],t.dataset.up==='desktop'?1800:1000),a=new Uint8Array(await b.arrayBuffer());let bin='';for(let k=0;k<a.length;k+=0x8000)bin+=String.fromCharCode.apply(null,a.subarray(k,k+0x8000));
+  const r=await api('/api/admin/upload','POST',{tipo:'image/jpeg',dados:btoa(bin)});S.banners[i][t.dataset.up]=r.url;draw();msg('Imagem enviada. Clique em “Salvar e publicar”.',true)}catch(x){msg(x.message,false)}});
+/* ---------- salvar ---------- */
+$('save').onclick=async()=>{msg('Salvando…',true);try{const body=S.role==='admin'?{config:S.config,banners:S.banners,vagas:S.vagas}:{vagas:S.vagas};
+ const r=await api('/api/admin/data','PUT',body);S.vagas=r.vagas;if(r.config){S.config=r.config;S.banners=r.banners}draw();msg('Salvo! O site já está atualizado.',true)}catch(e){if(e.status===401)location.reload();else msg(e.message,false)}};
+/* ---------- usuários ---------- */
+function users(){api('/api/admin/users').then(r=>listU(r.usuarios)).catch(()=>{})}
+function listU(l){$('ul').innerHTML=l.map(u=>'<tr><td>'+esc(u.usuario)+'</td><td><select data-ur="'+u.id+'"><option value="vagas"'+(u.role==='vagas'?' selected':'')+'>Vagas</option><option value="admin"'+(u.role==='admin'?' selected':'')+'>Administrador</option></select></td><td><span class="tag">'+(u.tfa?'Ativo':'Pendente')+'</span></td><td><button class="btn o s" data-ua="pw" data-i="'+u.id+'">Nova senha</button> <button class="btn o s" data-ua="2fa" data-i="'+u.id+'">Redefinir 2FA</button> <button class="btn d s" data-ua="del" data-i="'+u.id+'">Excluir</button></td></tr>').join('')}
+$('fu').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/admin/users','POST',{usuario:$('nu').value,senha:$('np').value,role:$('nr').value});listU(r.usuarios);$('nu').value=$('np').value='';alert('Usuário criado. Informe a senha inicial a ele: no primeiro acesso ele cadastrará o 2FA.')}catch(x){alert(x.message)}};
+$('ul').addEventListener('change',async e=>{if(!e.target.dataset.ur)return;try{listU((await api('/api/admin/users','PUT',{id:e.target.dataset.ur,role:e.target.value})).usuarios)}catch(x){alert(x.message);users()}});
+$('ul').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset.ua)return;const id=b.dataset.i,a=b.dataset.ua;
+ try{if(a==='pw'){const s=prompt('Nova senha (mínimo 8 caracteres):');if(!s)return;listU((await api('/api/admin/users','PUT',{id,senha:s})).usuarios);alert('Senha alterada.')}
+  else if(a==='2fa'){if(!confirm('Redefinir o 2FA? A pessoa cadastrará um novo aplicativo no próximo acesso.'))return;listU((await api('/api/admin/users','PUT',{id,reset2fa:true})).usuarios)}
+  else if(a==='del'){if(!confirm('Excluir este usuário?'))return;listU((await api('/api/admin/users?id='+encodeURIComponent(id),'DELETE')).usuarios)}}catch(x){alert(x.message)}});
+$('fp').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin/password','POST',{atual:$('p0').value,nova:$('p1').value});$('p0').value=$('p1').value='';alert('Senha alterada!')}catch(x){alert(x.message)}};
 load();
 </script></body></html>

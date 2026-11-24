@@ -1,4 +1,6 @@
 -- CAMP Goiânia: rode este script no Supabase (SQL Editor > New query > Run)
+
+-- 1) Tabela de dados do site (conteúdo, usuários, configurações)
 create table if not exists public.site_data (
   key text primary key,
   value jsonb not null,
@@ -21,6 +23,7 @@ values ('site', $json${
     "facebook": "https://www.facebook.com/CampGoiania/?locale=pt_BR",
     "inscricaoUrl": ""
   },
+  "banners": [],
   "vagas": [
     {
       "id": 1,
@@ -55,3 +58,8 @@ values ('site', $json${
   ]
 }$json$::jsonb)
 on conflict (key) do nothing;
+
+-- 2) Bucket público para as imagens dos banners (só o servidor envia; qualquer pessoa pode ver)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('banners', 'banners', true, 3145728, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;

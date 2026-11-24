@@ -1,59 +1,71 @@
 # Site CAMP Goiânia — Vercel + Supabase
 
-**Como funciona:** o site (pasta `public/`) é servido pela Vercel. O admin conversa com funções em `api/`,
-que guardam prazo, redes sociais, contatos e vagas no **Supabase** (banco de dados).
-O navegador nunca fala direto com o banco, então a chave secreta fica protegida na Vercel.
+Site estático rápido (`public/`) + funções da Vercel (`api/`) + banco e imagens no Supabase.
+Admin em `/admin`: login com **usuário + senha + 2FA (aplicativo autenticador)**, com dois perfis.
 
----
-## Parte 1 — Supabase (banco de dados)
-1. Entre em **supabase.com** > **New project**. Nome: `camp-site`. Região: **South America (São Paulo)**. Guarde a senha do banco.
-2. Quando o projeto abrir: menu **SQL Editor** > **New query**. Cole todo o conteúdo de `supabase/schema.sql` e clique **Run**.
-   (Cria a tabela `site_data`, liga a segurança RLS e insere o conteúdo inicial. As vagas de exemplo entram **desativadas**.)
-3. Copie duas informações (menu **Project Settings > API Keys**, ou o botão **Connect**):
-   - **Project URL** — algo como `https://abcdxyz.supabase.co`
-   - **Secret key** — começa com `sb_secret_...` (em projetos antigos: a `service_role` na aba *Legacy API Keys*).
-   > ⚠️ Use a chave **secret**, nunca a *publishable/anon*. Nunca coloque a secret no GitHub nem em páginas do site.
+## Estrutura
+| Pasta/arquivo | O que é |
+|---|---|
+| `public/` | páginas (`/inicio`, `/historia`, `/jovem-aprendiz`, `/contratar-jovem-aprendiz`, `/vagas-jovem-aprendiz`, `/scfv`, `/melhor-idade`, `/criar-curriculo`, `/contato`, `/admin`), `assets/`, `sitemap.xml`, `robots.txt` |
+| `api/` | funções: login, 2FA, conteúdo, usuários, upload de banners |
+| `lib/core.js` | regras do servidor (sessão, 2FA, validações, Supabase) |
+| `supabase/schema.sql` | tabela, segurança (RLS) e bucket público `banners` |
+| `tools/build.py` | gera as páginas (navbar, rodapé, SEO) — opcional, só se for editar textos pelo código |
+| `vercel.json` | URLs sem `.html`, redirecionamentos, cabeçalhos de segurança/cache |
 
-## Parte 2 — GitHub (código)
-1. Em **github.com** crie um repositório **privado** (ex.: `camp-site`).
-2. Descompacte o zip. Em **Add file > Upload files**, arraste **o conteúdo da pasta** (`public`, `api`, `lib`, `supabase`, `vercel.json`, `package.json`…).
-   Esses itens devem ficar na **raiz** do repositório (não dentro de outra pasta).
+## Parte 1 — Supabase
+1. **supabase.com** > New project (região **South America – São Paulo**).
+2. **SQL Editor > New query**: cole `supabase/schema.sql` > **Run**. (Pode rodar de novo com segurança; cria a tabela e o bucket `banners`.)
+3. Copie a **Project URL** e a **Secret key** (`sb_secret_...`) em *Project Settings > API Keys*. Nunca use a chave pública (publishable/anon) nem publique a secret.
 
-## Parte 3 — Vercel (hospedagem)
-1. Em **vercel.com** entre com o GitHub > **Add New… > Project** > importe o repositório `camp-site`.
-2. **Framework Preset:** `Other`. Deixe *Build Command*, *Output Directory* e *Install Command* em branco (o `vercel.json` já define tudo).
-3. Abra **Environment Variables** e cadastre as 4 (valores de exemplo em `.env.example`):
+## Parte 2 — GitHub e Vercel
+1. Suba o conteúdo desta pasta num repositório **privado** (`public`, `api`, `lib`, `supabase`, `tools`, `vercel.json`, `package.json` na raiz).
+2. **vercel.com > Add New > Project** > importe o repositório. *Framework Preset:* `Other`. Deixe build/output em branco.
+3. **Environment Variables** (exemplos em `.env.example`):
 
-   | Nome | Valor |
-   |---|---|
-   | `SUPABASE_URL` | a Project URL do passo 1.3 |
-   | `SUPABASE_SECRET_KEY` | a Secret key do passo 1.3 |
-   | `ADMIN_PASSWORD` | a senha inicial do admin (forte) |
-   | `SESSION_SECRET` | texto aleatório com 32+ caracteres (gere num gerenciador de senhas) |
-4. Clique **Deploy**. Se você cadastrar as variáveis depois, vá em **Deployments > ⋯ > Redeploy** para valerem.
+| Nome | Valor |
+|---|---|
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SECRET_KEY` | Secret key |
+| `SESSION_SECRET` | texto aleatório, 32+ caracteres. **Não troque depois** (ele também protege os segredos do 2FA) |
+| `ADMIN_USER` | usuário do 1º administrador (opcional; padrão `admin`) |
+| `ADMIN_PASSWORD` | senha do 1º administrador (usada só no primeiro acesso) |
+4. **Deploy** (ou *Redeploy* se cadastrar variáveis depois).
 
-## Parte 4 — Testar
-1. Abra `https://SEU-PROJETO.vercel.app/admin.html` e entre com a `ADMIN_PASSWORD`.
-2. Mude o prazo do SCFV, cadastre uma vaga, clique **Salvar e publicar no site** e abra a home: a mudança aparece em segundos.
-3. Na aba **Alterar senha** crie a senha definitiva (a partir daí, a `ADMIN_PASSWORD` deixa de valer).
+## Parte 3 — Primeiro acesso (2FA)
+1. Abra `https://SEU-SITE/admin` e entre com `ADMIN_USER` + `ADMIN_PASSWORD`.
+2. Aparece um **QR Code**: no celular, abra Google Authenticator / Microsoft Authenticator / Authy > adicionar conta > leia o QR (ou digite a chave mostrada). Digite o código de 6 dígitos para ativar.
+3. Pronto: o administrador fica salvo no banco. Nos próximos logins: usuário + senha + código.
+4. Na aba **Minha conta** troque a senha. Depois disso a `ADMIN_PASSWORD` da Vercel deixa de ser usada.
 
-## Parte 5 — Domínio campgo.org.br
-1. Vercel > projeto > **Settings > Domains** > adicione `campgo.org.br` e `www.campgo.org.br`.
-2. A Vercel mostra os registros DNS (A e CNAME). Crie-os no painel onde o domínio está registrado (ex.: Registro.br).
-3. ⚠️ **Não apague** registros `MX`/`TXT` (e-mail). Ao apontar o DNS, o site atual do Wix sai do ar.
+## Perfis e usuários (aba "Usuários", só administrador)
+- **Administrador:** altera tudo (banners, configurações, vagas, usuários).
+- **Vagas:** altera somente as vagas (o servidor bloqueia qualquer outra alteração, mesmo por fora da tela).
+- Crie o usuário com uma senha inicial; no primeiro acesso a pessoa cadastra o próprio 2FA.
+- Perdeu o celular? Um administrador usa **Redefinir 2FA** na linha do usuário. Se for o único admin: no Supabase > Table Editor > `site_data` > linha `users`, edite o JSON e apague o campo `totp` daquele usuário.
 
-## Dia a dia
-- **Prazo, redes, contatos e vagas:** pelo `/admin.html`. Entra no ar na hora (cache de até ~5 s).
-- **Textos, fotos, layout:** edite o arquivo no GitHub (lápis > *Commit changes*); a Vercel republica sozinha.
-- **Logo:** substitua `public/assets/logo.svg`.
+## Banners do carrossel (aba "Banners")
+- **Desktop 1800×600 px (3:1)** e **Celular 1000×1000 px (1:1)** (opcional; sem ela usa a do desktop). Envie JPG/PNG/WebP: o navegador otimiza antes de enviar.
+- Preencha o **texto alternativo** (acessibilidade e SEO) e, se quiser, o link ao clicar.
+- O banner tem a mesma largura do logotipo (alinhado à esquerda e direita da barra).
+
+## SEO (foco: jovem aprendiz e contratar jovem aprendiz)
+Já incluído: URLs limpas e descritivas, `title`/`description` por página, canonical, Open Graph, dados estruturados (Organização/NGO, Breadcrumb, FAQ), navbar/rodapé no HTML (rastreável), um `h1` por página, `sitemap.xml`, `robots.txt`, `noindex` no admin, imagens com `alt` e dimensões.
+Depois de publicar:
+1. Defina `www.campgo.org.br` como domínio principal na Vercel (e redirecione o domínio sem www).
+2. **Google Search Console:** adicione o domínio, envie `https://www.campgo.org.br/sitemap.xml` e peça indexação de `/inicio`, `/jovem-aprendiz`, `/contratar-jovem-aprendiz`, `/vagas-jovem-aprendiz`.
+3. Crie/reivindique o **Perfil da Empresa no Google** (CAMP Goiânia) com o mesmo endereço e telefone do site.
+4. Mantenha vagas atualizadas e publique conteúdo novo sobre jovem aprendiz.
+
+## Domínio
+Vercel > Settings > Domains > adicione `www.campgo.org.br` e `campgo.org.br` e crie os registros DNS indicados. **Não apague registros MX/TXT (e-mail).** Ao apontar o DNS, o site do Wix sai do ar.
 
 ## Problemas comuns
-- *"Banco de dados não configurado"* → faltou variável na Vercel ou falta **Redeploy**.
-- *"Erro ao acessar o banco (401/404)"* → chave errada (use a **secret**) ou o `schema.sql` não foi executado.
-- *"Configure SESSION_SECRET"* → cadastre a variável (mín. 16 caracteres) e faça Redeploy.
-- *Esqueci a senha* → no Supabase, **Table Editor > site_data**, apague a linha `auth`; vale de novo a `ADMIN_PASSWORD`.
-- *Segurança* → login limitado a 5 tentativas por IP (bloqueio de 15 min), sessão de 8 h em cookie protegido.
+- *Banco de dados não configurado* → faltam `SUPABASE_URL`/`SUPABASE_SECRET_KEY` ou falta *Redeploy*.
+- *Erro ao acessar o banco (401/404)* → chave errada (use a **secret**) ou o `schema.sql` não foi executado.
+- *Falha ao enviar a imagem* → rode o `schema.sql` (cria o bucket `banners`).
+- *Configure SESSION_SECRET* → cadastre a variável (mín. 16 caracteres) e faça Redeploy.
+- *Muitas tentativas* → login limitado a 5 tentativas por IP (bloqueio de 15 min).
 
-## Sobre o plano da Vercel
-O plano gratuito (Hobby) é restrito a uso pessoal/não comercial. Confira os *Fair Use Guidelines* da Vercel para o caso do CAMP
-(se alguém é pago para fazer ou manter o site, o uso tende a ser considerado comercial e exige o plano Pro).
+## Plano da Vercel
+O plano gratuito (Hobby) é para uso pessoal/não comercial; confira os *Fair Use Guidelines* para o caso do CAMP (se alguém é pago para fazer ou manter o site, tende a exigir o plano Pro).
