@@ -1,0 +1,49 @@
+import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
+import { PageHero, Section, VagasGrid } from '@/components/ui'
+import { getPublicSite } from '@/lib/db'
+import { absolute, breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
+import { whatsappLink } from '@/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Vagas de Jovem Aprendiz em Goiânia | CAMP Goiânia',
+  description: 'Veja as vagas de jovem aprendiz abertas em Goiânia, divulgadas por empresas parceiras do CAMP. Crie seu currículo grátis e candidate-se.',
+  path: '/vagas-jovem-aprendiz',
+})
+
+export default async function Vagas() {
+  const { config, vagas } = await getPublicSite()
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Vagas de jovem aprendiz em Goiânia',
+    itemListElement: vagas.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: `${v.titulo} - ${v.empresa}`, url: absolute('/vagas-jovem-aprendiz') })),
+  }
+  return (
+    <>
+      <JsonLd data={[breadcrumbJsonLd([['Início', '/inicio'], ['Vagas de Jovem Aprendiz', '/vagas-jovem-aprendiz']]), ...(vagas.length ? [itemList] : [])]} />
+      <PageHero
+        crumbs={[['Início', '/inicio'], ['Vagas de Jovem Aprendiz', '/vagas-jovem-aprendiz']]}
+        title="Vagas de Jovem Aprendiz em Goiânia"
+        text="Confira as vagas de jovem aprendiz anunciadas pelas empresas parceiras do CAMP Goiânia."
+      />
+      <Section className="bg-mint">
+        <VagasGrid vagas={vagas} />
+        <p className="note">
+          Ainda não tem currículo? <Link href="/criar-curriculo"><b>Crie o seu gratuitamente</b></Link>. Quer entender o programa? Veja{' '}
+          <Link href="/jovem-aprendiz"><b>como ser jovem aprendiz</b></Link>.
+        </p>
+      </Section>
+      <Section>
+        <div className="prose">
+          <h2>Como se candidatar a uma vaga de jovem aprendiz</h2>
+          <ol className="steps">
+            <li><span>Crie seu currículo grátis na página <Link href="/criar-curriculo"><b>Criar currículo</b></Link>.</span></li>
+            <li><span>Escolha a vaga e clique em <b>Candidatar-se</b>.</span></li>
+            <li><span>Tire dúvidas com o CAMP pelo <a href={whatsappLink(config.whatsappGeral, 'Olá! Tenho dúvidas sobre as vagas de jovem aprendiz.')} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>.</span></li>
+          </ol>
+        </div>
+      </Section>
+    </>
+  )
+}

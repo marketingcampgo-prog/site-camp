@@ -1,0 +1,81 @@
+/** Constantes do site: um só lugar para endereço, CNPJ, links e textos fixos. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.campgo.org.br').replace(/\/+$/, '')
+export const SITE_NAME = 'CAMP Goiânia'
+export const FOUNDED = { year: 1973, iso: '1973-06-01' }
+export const CNPJ = '01.283.274/0001-06'
+export const ADDRESS = {
+  street: 'R. 57, Paulo Henrique de Andrade, 47',
+  neighborhood: 'St. Central',
+  city: 'Goiânia',
+  state: 'GO',
+  zip: '74045-060',
+}
+export const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=R.+57+Paulo+Henrique+de+Andrade+47+Setor+Central+Goi%C3%A2nia'
+
+/** Anos de história, calculado na hora (nunca fica desatualizado). */
+export function yearsOfHistory(now = new Date()): number {
+  const start = new Date(FOUNDED.iso)
+  let years = now.getFullYear() - start.getFullYear()
+  const beforeAnniversary =
+    now.getMonth() < start.getMonth() || (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
+  if (beforeAnniversary) years -= 1
+  return years
+}
+
+export interface SiteConfig {
+  prazoInscricao: string
+  telefone: string
+  whatsappVendas: string
+  whatsappGeral: string
+  instagram: string
+  facebook: string
+  inscricaoUrl: string
+}
+
+export interface Vaga {
+  id: number
+  empresa: string
+  titulo: string
+  area: string
+  local: string
+  carga: string
+  link: string
+  ativa: boolean
+}
+
+export interface Banner {
+  id: number
+  desktop: string
+  mobile: string
+  alt: string
+  link: string
+  ativo: boolean
+}
+
+export const DEFAULT_CONFIG: SiteConfig = {
+  prazoInscricao: '30/09/2026',
+  telefone: '(62) 3225-2331',
+  whatsappVendas: '556281970461',
+  whatsappGeral: '5562982177536',
+  instagram: 'https://www.instagram.com/camp_go/',
+  facebook: 'https://www.facebook.com/CampGoiania/?locale=pt_BR',
+  inscricaoUrl: '',
+}
+
+export const DEFAULT_VAGAS: Vaga[] = [
+  { id: 1, empresa: 'Empresa parceira (exemplo)', titulo: 'Jovem Aprendiz Administrativo', area: 'Administrativo', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: '', ativa: false },
+  { id: 2, empresa: 'Empresa parceira (exemplo)', titulo: 'Jovem Aprendiz Comercial', area: 'Comercial', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: '', ativa: false },
+  { id: 3, empresa: 'Empresa parceira (exemplo)', titulo: 'Jovem Aprendiz Logística', area: 'Logística', local: 'Goiânia, GO', carga: '6h/dia · Seg a Sex', link: '', ativa: false },
+]
+
+export const whatsappLink = (number: string, message?: string) =>
+  `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`
+
+export const telLink = (phone: string) => `tel:+55${phone.replace(/\D/g, '')}`
+
+/** Aceita apenas http(s), mailto e tel para links vindos do admin. */
+export const safeUrl = (u: string) => (/^(https?:\/\/|mailto:|tel:)/i.test((u || '').trim()) ? u.trim() : '')
+/** Aceita http(s) ou caminhos internos (/pagina). */
+export const safeLink = (u: string) =>
+  /^https?:\/\//i.test((u || '').trim()) || /^\/[\w\-./#?=&%]*$/.test((u || '').trim()) ? u.trim() : ''

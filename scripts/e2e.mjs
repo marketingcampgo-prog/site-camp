@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/**
+ * Teste de ponta a ponta do painel (login + 2FA, perfis, banners, vagas, limites).
+ * Precisa do site rodando e do Supabase de teste:
+ *   node scripts/mock-supabase.mjs &   npm run build && npm start -- -p 3100 &
+ *   BASE=http://localhost:3100 node scripts/e2e.mjs
+ */
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+
+const BASE = process.env.BASE || 'http://localhost:3100'
+const ADMIN = { usuario: process.env.ADMIN_USER || 'admin', senha: process.env.ADMIN_PASSWORD || 'SenhaForte123!' }
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
+let passed = 0, failed = 0
+
+const check = (name, cond, extra = '') => {
+  if (cond) { passed++; console.log(`  ok   ${name}`) } else { failed++; console.log(`  FAIL ${name} ${extra}`) }
+}
+
+function totp(secret, offset = 0) {
+  let bits = ''
+  for (const c of secret) bits += B32.indexOf(c).toString(2).padStart(5, '0')
+  const key = Buffer.from(Array.from({ length: Math.floor(bits.length / 8) }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8), 2)))
+  const b = Buffer.alloc(8)
+  b.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000) + offset))
+  const h = crypto.createHmac('sha1', key).update(b).digest()
+  const o = h[19] & 15
+  return String((((h[o] & 0x7f) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3]) % 1e6).padStart(6, '0')
+}
+
+class Client {
+  cookie = ''
+  csrf = ''
+  async call(path, method = 'GET', body, extra = {}) {
+    const headers = { 'Content-Type': 'application/json', ...(this.cookie ? { cookie: this.cookie } : {}), ...(this.csrf && !extra.noCsrf ? { 'x-csrf-token': this.csrf } : {}), ...(extra.headers || {}) }
+    const res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : extra.raw ? body : JSON.stringify(body), redirect: 'manual' })
+    const sc = res.headers.get('set-cookie')
+    if (sc) this.cookie = sc.split(';')[0]
+    let json = {}
+    try { json = await res.json() } catch {}
+    return { status: res.status, json }
+  }
+  async login(usuario, senha, secret) {
+    const r1 = await this.call('/api/auth/login', 'POST', { usuario, senha })
+    if (r1.status !== 200) return { r1 }
+    let sec = secret
+    if (r1.json.etapa === 'configurar') sec = r1.json.secret
+    const r2 = await this.call('/api/auth/verify', 'POST', { ticket: r1.json.ticket, codigo: totp(sec, r1.json.etapa === 'configurar' ? 0 : 0) })
+    if (r2.status === 200) {
+      const d = await this.call('/api/admin/data')
+      this.csrf = d.json.csrf
+    }
+    return { r1, r2, secret: sec }
+  }
+}
+
+console.log('1) Primeiro acesso do administrador (ADMIN_USER/ADMIN_PASSWORD) + 2FA')
+const a = new Client()
+const bad = await a.call('/api/auth/login', 'POST', { usuario: ADMIN.usuario, senha: 'errada-errada' })
+check('senha errada é recusada (401)', bad.status === 401)
+const la = await a.login(ADMIN.usuario, ADMIN.senha)
+check('etapa de configuração do 2FA no primeiro acesso', la.r1.json.etapa === 'configurar' && la.r1.json.uri?.startsWith('otpauth://totp/'))
+check('código TOTP válido cria a sessão', la.r2?.status === 200)
+const secretAdmin = la.secret
+
+console.log('2) Acesso protegido')
+const anon = new Client()
+check('sem login: /api/admin/data = 401', (await anon.call('/api/admin/data')).status === 401)
+const noCsrf = await a.call('/api/admin/data', 'PUT', { vagas: [] }, { noCsrf: true })
+check('PUT sem token CSRF = 403', noCsrf.status === 403)
+const replay = new Client()
+const r1 = await replay.call('/api/auth/login', 'POST', { usuario: ADMIN.usuario, senha: ADMIN.senha })
+check('segundo login pede código (2FA ativo)', r1.json.etapa === 'codigo')
+const reused = await replay.call('/api/auth/verify', 'POST', { ticket: r1.json.ticket, codigo: totp(secretAdmin) })
+check('código já usado não vale de novo (anti-replay)', reused.status === 401, JSON.stringify(reused.json))
+const next = await replay.call('/api/auth/verify', 'POST', { ticket: r1.json.ticket, codigo: totp(secretAdmin, 1) })
+check('código da janela seguinte vale', next.status === 200, JSON.stringify(next.json))
+
+console.log('3) Banners (desktop + celular), vagas e configurações')
+const img = fs.readFileSync(new URL('../public/assets/p2.jpg', import.meta.url))
+const up1 = await a.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })
+const up2 = await a.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })
+check('upload de imagem devolve URL pública', up1.status === 200 && /\/storage\/v1\/object\/public\/banners\/.+\.jpg$/.test(up1.json.url), JSON.stringify(up1.json))
+const fake = await a.call('/api/admin/upload', 'POST', Buffer.from('não sou imagem'), { raw: true, headers: { 'Content-Type': 'image/jpeg' } })
+check('arquivo que não é imagem é recusado', fake.status === 400)
+const cur = (await a.call('/api/admin/data')).json
+const put = await a.call('/api/admin/data', 'PUT', {
+  config: { ...cur.config, prazoInscricao: '15/12/2026', telefone: '(62) 3000-0000' },
+  banners: [
+    { id: 11, desktop: up1.json.url, mobile: up2.json.url, alt: 'Banner com imagem de celular', link: '/vagas-jovem-aprendiz', ativo: true },
+    { id: 12, desktop: up1.json.url, mobile: '', alt: 'Banner só desktop', link: '', ativo: true },
+    { id: 13, desktop: up1.json.url, mobile: '', alt: 'Banner inativo', link: '', ativo: false },
+  ],
+  vagas: [{ id: 21, empresa: 'Empresa Teste', titulo: 'Jovem Aprendiz Teste', area: 'Admin', local: 'Goiânia, GO', carga: '4h/dia', link: 'https://exemplo.com/vaga', ativa: true }],
+})
+check('salvar painel = 200', put.status === 200, JSON.stringify(put.json))
+const bad2 = await a.call('/api/admin/data', 'PUT', { config: cur.config, banners: [{ id: 1, desktop: 'javascript:alert(1)' }], vagas: [] })
+check('URL de imagem perigosa é recusada', bad2.status === 400)
+const bad3 = await a.call('/api/admin/data', 'PUT', { config: cur.config, banners: [], vagas: [{ id: 1, titulo: 'x', link: 'javascript:alert(1)' }] })
+check('link de vaga perigoso é recusado', bad3.status === 400)
+
+console.log('4) Site público reflete o painel')
+const html = await (await fetch(BASE + '/inicio')).text()
+check('banner com imagem de celular renderizado (<source media>)', html.includes('<source media="(max-width:700px)"'))
+check('banner inativo não aparece', !html.includes('Banner inativo'))
+check('vaga aparece na home', html.includes('Jovem Aprendiz Teste'))
+check('prazo e telefone atualizados', html.includes('15/12/2026') && html.includes('(62) 3000-0000'))
+check('canonical da home', html.includes('<link rel="canonical" href="https://www.campgo.org.br/inicio"'))
+const vagasHtml = await (await fetch(BASE + '/vagas-jovem-aprendiz')).text()
+check('vaga renderizada no HTML (SEO)', vagasHtml.includes('Empresa Teste') && vagasHtml.includes('"@type":"ItemList"'))
+
+console.log('5) Perfil "vagas" (somente vagas) + vários administradores')
+const mk = await a.call('/api/admin/users', 'POST', { usuario: 'maria@camp.org.br', senha: 'outra-senha-forte', role: 'vagas' })
+check('admin cria usuário com perfil vagas', mk.status === 200)
+const weak = await a.call('/api/admin/users', 'POST', { usuario: 'fraca', senha: '123', role: 'vagas' })
+check('senha curta é recusada', weak.status === 400)
+const m = new Client()
+const lm = await m.login('maria@camp.org.br', 'outra-senha-forte')
+check('usuário "vagas" faz o próprio 2FA e entra', lm.r2?.status === 200)
+const md = (await m.call('/api/admin/data')).json
+check('perfil vagas não recebe config nem banners', md.role === 'vagas' && md.config === undefined && md.banners === undefined)
+const mput = await m.call('/api/admin/data', 'PUT', {
+  vagas: [{ id: 21, empresa: 'Editada por Maria', titulo: 'Jovem Aprendiz Teste', area: 'Admin', local: 'Goiânia, GO', carga: '4h/dia', link: '', ativa: true }],
+  config: { ...cur.config, telefone: '(00) 0000-0000' },
+  banners: [],
+})
+check('perfil vagas salva vagas', mput.status === 200)
+const after = (await a.call('/api/admin/data')).json
+check('...mas config e banners NÃO mudam (mesmo enviando por fora)', after.config.telefone === '(62) 3000-0000' && after.banners.length === 3)
+check('vaga foi alterada pela Maria', after.vagas[0].empresa === 'Editada por Maria')
+check('perfil vagas não gerencia usuários (403)', (await m.call('/api/admin/users')).status === 403)
+check('perfil vagas não envia imagens (403)', (await m.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })).status === 403)
+
+const promote = await a.call('/api/admin/users', 'GET')
+const maria = promote.json.usuarios.find((u) => u.usuario === 'maria@camp.org.br')
+const adminU = promote.json.usuarios.find((u) => u.usuario === ADMIN.usuario)
+check('lista de usuários mostra 2FA ativo', maria.tfa === true && adminU.tfa === true)
+check('não pode rebaixar o único administrador', (await a.call('/api/admin/users', 'PUT', { id: adminU.id, role: 'vagas' })).status === 400)
+check('não pode excluir a si mesmo', (await a.call(`/api/admin/users?id=${adminU.id}`, 'DELETE')).status === 400)
+await a.call('/api/admin/users', 'PUT', { id: maria.id, role: 'admin' })
+const m2 = (await m.call('/api/admin/data')).json
+check('promoção a admin vale na hora (sem novo login)', m2.role === 'admin' && !!m2.config)
+check('com 2 admins, o rebaixamento é permitido', (await a.call('/api/admin/users', 'PUT', { id: maria.id, role: 'vagas' })).status === 200)
+const reset = await a.call('/api/admin/users', 'PUT', { id: maria.id, reset2fa: true })
+check('redefinir 2FA zera o cadastro', reset.json.usuarios.find((u) => u.id === maria.id).tfa === false)
+check('excluir usuário', (await a.call(`/api/admin/users?id=${maria.id}`, 'DELETE')).status === 200)
+check('sessão do usuário excluído deixa de valer', (await m.call('/api/admin/data')).status === 401)
+
+console.log('6) Troca de senha e bloqueio por tentativas')
+check('troca de senha exige a senha atual', (await a.call('/api/admin/password', 'POST', { atual: 'errada', nova: 'nova-senha-bem-forte' })).status === 400)
+check('troca de senha funciona', (await a.call('/api/admin/password', 'POST', { atual: ADMIN.senha, nova: 'nova-senha-bem-forte' })).status === 200)
+const brute = new Client()
+let last = 0
+for (let i = 0; i < 6; i++) last = (await brute.call('/api/auth/login', 'POST', { usuario: ADMIN.usuario, senha: 'chute' + i })).status
+check('após 5 erros o login é bloqueado (429)', last === 429, String(last))
+
+console.log(`\n${passed} ok, ${failed} falhas`)
+process.exit(failed ? 1 : 0)
