@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { getPublicSite } from '@/lib/db'
+import { getPosts } from '@/lib/posts'
+import PostCard from '@/components/PostCard'
 import { pageMetadata } from '@/lib/seo'
 import { yearsOfHistory } from '@/lib/site'
 import BannerCarousel from '@/components/BannerCarousel'
@@ -17,7 +19,7 @@ export const metadata = pageMetadata({
 })
 
 export default async function Inicio() {
-  const { config, banners, vagas } = await getPublicSite()
+  const [{ config, banners, vagas }, posts] = await Promise.all([getPublicSite(), getPosts(3)])
   const years = yearsOfHistory()
 
   return (
@@ -108,6 +110,14 @@ export default async function Inicio() {
 
       <Pilares />
 
+      {posts.length > 0 && (
+        <Section className="bg-soft" id="blog">
+          <Head eyebrow="Blog" title="Últimas do blog" lead="Dicas e novidades sobre jovem aprendiz, primeiro emprego e aprendizagem profissional." />
+          <div className="bgrid">{posts.map((p) => <PostCard key={p.id} post={p} />)}</div>
+          <p className="tc" style={{ marginTop: 36 }}><Link className="btn outline" href="/blog">Ver todos os posts →</Link></p>
+        </Section>
+      )}
+
       <section className="sec bg-soft">
         <div className="w split">
           <div className="rv">
@@ -124,14 +134,18 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section className="sec bg-acc cv" id="curriculo">
+      <section className="cvband" id="curriculo">
         <div className="w">
-          <div className="cvcard rv">
-            <div>
-              <h3>Com dificuldades de fazer seu currículo?</h3>
-              <p>Use a ferramenta gratuita do CAMP Goiânia para criar seu currículo de jovem aprendiz em poucos minutos e aumentar suas chances no mercado de trabalho.</p>
-            </div>
-            <Link className="btn" href="/criar-curriculo">Criar currículo →</Link>
+          <div className="in">
+            <h2 className="rv">Com dificuldades de fazer seu currículo?</h2>
+            <svg className="scr rv" viewBox="0 0 440 46" fill="none" aria-hidden="true">
+              <path d="M6 30C90 20 250 14 432 10M30 40C150 32 290 28 420 31M300 38C340 34 372 33 405 36" stroke="#B4F5A6" strokeWidth="6" strokeLinecap="round" />
+            </svg>
+            <Link className="pill rv" href="/criar-curriculo">→ Criar Currículo</Link>
+            <p className="rv">
+              O CAMP Goiânia desenvolveu uma ferramenta para te ajudar na sua entrevista de emprego! Clique em &quot;criar
+              currículo&quot; e preencha seus dados para gerar seu currículo de jovem aprendiz automaticamente.
+            </p>
           </div>
         </div>
       </section>

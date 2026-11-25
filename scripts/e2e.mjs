@@ -131,6 +131,38 @@ check('vaga foi alterada pela Maria', after.vagas[0].empresa === 'Editada por Ma
 check('perfil vagas não gerencia usuários (403)', (await m.call('/api/admin/users')).status === 403)
 check('perfil vagas não envia imagens (403)', (await m.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })).status === 403)
 
+console.log('5b) Blog')
+check('perfil vagas não acessa o blog (403)', (await m.call('/api/admin/posts')).status === 403)
+check('sem login não acessa o blog (401)', (await new Client().call('/api/admin/posts')).status === 401)
+const pid = 777001
+const draft = { id: pid, titulo: 'Como ser Jovem Aprendiz em Goiânia: Guia Completo', slug: '', resumo: 'Passo a passo.', conteudo: '## Primeiro passo\n\nLeia **isto** e veja [a página](/jovem-aprendiz).\n\n<script>alert(1)</script>\n\n- item um\n- item dois\n\n[mau](javascript:alert(1))', capa: '', categoria: 'Primeiro emprego', autor: 'Equipe CAMP', publicado: false, publicado_em: null }
+const sv = await a.call('/api/admin/posts', 'PUT', { post: draft })
+check('admin salva rascunho', sv.status === 200 && sv.json.post?.slug === 'como-ser-jovem-aprendiz-em-goiania-guia-completo', JSON.stringify(sv.json).slice(0, 120))
+const slug = sv.json.post?.slug
+const pub = async (path) => { const r = await fetch(BASE + path, { redirect: 'manual' }); return { status: r.status, text: await r.text(), loc: r.headers.get('location') } }
+check('rascunho não aparece no site (404)', (await pub(`/blog/${slug}`)).status === 404)
+check('rascunho não está no sitemap', !(await pub('/sitemap.xml')).text.includes(slug))
+check('slug duplicado é recusado (400)', (await a.call('/api/admin/posts', 'PUT', { post: { ...draft, id: pid + 1 } })).status === 400)
+const pb = await a.call('/api/admin/posts', 'PUT', { post: { ...draft, slug, publicado: true } })
+check('admin publica', pb.status === 200 && pb.json.post.publicado === true && !!pb.json.post.publicado_em)
+const page = await pub(`/blog/${slug}`)
+check('post publicado abre (200) com título e h1', page.status === 200 && page.text.includes('<h1>Como ser Jovem Aprendiz'))
+check('markdown renderizado (h2, strong, lista, link interno)', page.text.includes('<h2>Primeiro passo</h2>') && page.text.includes('<strong>isto</strong>') && page.text.includes('<li>item um</li>') && page.text.includes('href="/jovem-aprendiz"'))
+check('XSS: <script> do conteúdo é escapado', !page.text.includes('<script>alert(1)</script>') && page.text.includes('&lt;script&gt;'))
+check('XSS: link javascript: não vira href', !/href="javascript:/i.test(page.text))
+check('JSON-LD BlogPosting + canonical', page.text.includes('"BlogPosting"') && page.text.includes(`rel="canonical"`) )
+check('aparece em /blog', (await pub('/blog')).text.includes(slug))
+check('aparece no sitemap', (await pub('/sitemap.xml')).text.includes(`/blog/${slug}`))
+check('aparece na home (últimas do blog)', (await pub('/inicio')).text.includes(slug))
+const old = await pub('/post/Como-ser-Jovem-Aprendiz-em-Goi%C3%A2nia-Guia-Completo')
+check('URL antiga /post/... redireciona para /blog/...', [301, 308].includes(old.status) && (old.loc || '').endsWith(`/blog/${slug}`), `${old.status} ${old.loc}`)
+const fut = await a.call('/api/admin/posts', 'PUT', { post: { ...draft, id: pid + 2, titulo: 'Agendado futuro', slug: 'agendado-futuro', publicado: true, publicado_em: new Date(Date.now() + 864e5).toISOString() } })
+check('post agendado salva', fut.status === 200)
+check('post agendado ainda não aparece', (await pub('/blog/agendado-futuro')).status === 404)
+check('lista admin traz os posts', (await a.call('/api/admin/posts')).json.posts.length >= 2)
+check('excluir post', (await a.call(`/api/admin/posts?id=${pid + 2}`, 'DELETE')).status === 200)
+check('excluir post publicado derruba a página (404)', (await a.call(`/api/admin/posts?id=${pid}`, 'DELETE')).status === 200 && (await pub(`/blog/${slug}`)).status === 404)
+
 const promote = await a.call('/api/admin/users', 'GET')
 const maria = promote.json.usuarios.find((u) => u.usuario === 'maria@camp.org.br')
 const adminU = promote.json.usuarios.find((u) => u.usuario === ADMIN.usuario)

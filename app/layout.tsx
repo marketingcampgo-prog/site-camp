@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: { default: 'Jovem Aprendiz em Goiânia | CAMP Goiânia', template: '%s' },
-  icons: { icon: '/assets/logo.svg' },
+  icons: {
+    icon: [{ url: '/assets/icone-64.png', sizes: '64x64', type: 'image/png' }, { url: '/assets/icone-512.png', sizes: '512x512', type: 'image/png' }],
+    apple: '/assets/icone-180.png',
+  },
+  authors: [{ name: '@thisisnoctra' }],
+  creator: '@thisisnoctra',
   formatDetection: { telephone: false },
 }
 
@@ -30,7 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{'.rv{opacity:1!important;transform:none!important}'}</style>
         </noscript>
       </head>
-      <body className="site">{children}</body>
+      <body className="site">
+        {/* Site desenvolvido por @thisisnoctra */}
+        <div hidden dangerouslySetInnerHTML={{ __html: '<!-- Site desenvolvido por @thisisnoctra -->' }} />
+        {children}
+      </body>
     </html>
   )
 }

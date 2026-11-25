@@ -9,7 +9,7 @@
 import http from 'node:http'
 
 const PORT = Number(process.env.PORT || 54321)
-const PK = { site_config: 'id', vagas: 'id', banners: 'id', admin_users: 'id', login_attempts: 'key' }
+const PK = { site_config: 'id', vagas: 'id', banners: 'id', admin_users: 'id', login_attempts: 'key', posts: 'id' }
 const db = Object.fromEntries(Object.keys(PK).map((t) => [t, []]))
 const files = new Map()
 
@@ -20,6 +20,7 @@ const coerce = (v) => (v !== '' && !Number.isNaN(Number(v)) ? Number(v) : v)
 function matches(row, key, expr) {
   const val = row[key]
   if (expr.startsWith('eq.')) return String(val) === decodeURIComponent(expr.slice(3))
+  if (expr.startsWith('neq.')) return String(val) !== decodeURIComponent(expr.slice(4))
   if (expr === 'not.is.null') return val !== null && val !== undefined
   if (expr.startsWith('not.in.(')) {
     const list = expr.slice(8, -1).split(',').map((x) => String(coerce(x.replace(/^"|"$/g, ''))))
@@ -62,6 +63,7 @@ const server = http.createServer(async (req, res) => {
         const key = PK[table]
         const i = db[table].findIndex((r) => String(r[key]) === String(item[key]))
         if (table === 'admin_users' && db[table].some((r) => r.usuario === item.usuario && r.id !== item.id)) return send(res, 409, { message: 'usuario duplicado' })
+        if (table === 'posts' && db[table].some((r) => r.slug === item.slug && r.id !== item.id)) return send(res, 409, { message: 'slug duplicado' })
         if (i >= 0) db[table][i] = { ...db[table][i], ...item }
         else db[table].push(item)
       }

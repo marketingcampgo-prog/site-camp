@@ -88,3 +88,15 @@ node scripts/e2e.mjs            # testes do painel
 
 ## Plano da Vercel
 O plano gratuito (Hobby) é para uso pessoal/não comercial; confira os *Fair Use Guidelines*. Se alguém é pago para manter o site, tende a exigir o plano Pro.
+
+## Blog
+
+No painel (`/admin`), aba **Blog** (somente perfil Administrador): crie posts com título, capa, categoria, autor, resumo, conteúdo (negrito, listas, links, imagens) e SEO. Rascunhos não aparecem no site; data futura = post agendado.
+
+- Endereços: `/blog` e `/blog/seu-post`. URLs antigas do Wix (`/post/...`) redirecionam automaticamente.
+- Posts entram sozinhos no `sitemap.xml`, na home ("Últimas do blog") e têm dados estruturados `BlogPosting`.
+- **Se você já rodou o `supabase/schema.sql` antes, rode-o de novo** (é seguro repetir) para criar a tabela `posts`.
+- Dica de SEO: ligue cada post a `/jovem-aprendiz` e `/contratar-jovem-aprendiz`.
+
+---
+Site desenvolvido por @thisisnoctra.

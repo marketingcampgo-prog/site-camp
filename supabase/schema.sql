@@ -116,3 +116,26 @@ where not exists (select 1 from public.vagas);
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('banners', 'banners', true, 3145728, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
+
+-- 6) BLOG ----------------------------------------------------------------------
+-- Posts escritos no painel (/admin > Blog). Imagens usam o mesmo bucket público "banners".
+create table if not exists public.posts (
+  id             bigint primary key,
+  slug           text    not null unique,
+  titulo         text    not null,
+  resumo         text    not null default '',
+  conteudo       text    not null default '',
+  capa           text    not null default '',
+  capa_alt       text    not null default '',
+  categoria      text    not null default '',
+  autor          text    not null default '',
+  publicado      boolean not null default false,
+  publicado_em   timestamptz,
+  seo_titulo     text    not null default '',
+  seo_descricao  text    not null default '',
+  leitura        int     not null default 1,
+  criado         timestamptz not null default now(),
+  atualizado     timestamptz not null default now()
+);
+create index if not exists posts_publicado_idx on public.posts (publicado, publicado_em desc);
+alter table public.posts enable row level security;

@@ -2,6 +2,7 @@
   "name": "camp-goiania-site",
   "version": "2.0.0",
   "private": true,
+  "author": "@thisisnoctra",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

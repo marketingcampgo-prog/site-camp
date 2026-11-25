@@ -28,7 +28,7 @@ export function organizationJsonLd(instagram: string, facebook: string, telefone
     name: SITE_NAME,
     alternateName: 'Círculo de Apoio à Aprendizagem Profissional de Goiânia',
     url: absolute('/inicio'),
-    logo: absolute('/assets/logo.svg'),
+    logo: absolute('/assets/icone-512.png'),
     image: absolute('/assets/og.jpg'),
     description: `Há ${yearsOfHistory()} anos o CAMP Goiânia prepara jovens para o primeiro emprego como jovem aprendiz e apoia empresas que querem contratar jovem aprendiz em Goiânia.`,
     telephone: `+55-${telefone.replace(/\D/g, '').replace(/^(\d{2})/, '$1-')}`,

@@ -1,8 +1,8 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
 import { handle, json, readJson } from '@/lib/api'
 import { requireAuth } from '@/lib/auth'
 import { HttpError } from '@/lib/supabase'
-import { SITE_TAG, getAdminContent, saveBanners, saveConfig, saveVagas } from '@/lib/db'
+import { getAdminContent, saveBanners, saveConfig, saveVagas } from '@/lib/db'
+import { revalidateSite } from '@/lib/revalidate'
 import { cleanBanners, cleanConfig, cleanVagas } from '@/lib/validate'
 
 export const dynamic = 'force-dynamic'
@@ -25,18 +25,12 @@ export const PUT = handle(async (req) => {
     const config = cleanConfig(body.config)
     const banners = cleanBanners(body.banners)
     await Promise.all([saveConfig(config), saveBanners(banners), saveVagas(vagas)])
-    revalidate()
+    revalidateSite()
     return json({ ok: true, vagas, config, banners })
   }
 
   // Perfil "vagas": o servidor ignora config e banners, mesmo que alguém envie por fora da tela.
   await saveVagas(vagas)
-  revalidate()
+  revalidateSite()
   return json({ ok: true, vagas })
 })
-
-/** Atualiza as páginas públicas na hora (sem esperar o cache de 60 s). */
-function revalidate() {
-  revalidateTag(SITE_TAG, { expire: 0 })
-  revalidatePath('/', 'layout')
-}

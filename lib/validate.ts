@@ -79,3 +79,39 @@ export function cleanBanners(input: unknown): Banner[] {
     return banner
   })
 }
+
+/* ---------- Blog ---------- */
+import { readingMinutes, slugify, type Post } from './posts'
+
+export function cleanPost(input: unknown): Omit<Post, 'atualizado'> {
+  const p = obj(input)
+  const titulo = str(p.titulo, 160)
+  if (!titulo) throw bad('Escreva o título do post.')
+  const slug = slugify(str(p.slug, 120) || titulo)
+  if (!slug) throw bad('Endereço (slug) inválido.')
+  const conteudo = String(p.conteudo ?? '').slice(0, 100000)
+  const publicado = p.publicado === true
+  let publicado_em: string | null = null
+  if (p.publicado_em) {
+    const d = new Date(String(p.publicado_em))
+    if (Number.isNaN(d.getTime())) throw bad('Data de publicação inválida.')
+    publicado_em = d.toISOString()
+  }
+  if (publicado && !publicado_em) publicado_em = new Date().toISOString()
+  return {
+    id: Number(p.id) || Date.now(),
+    slug,
+    titulo,
+    resumo: str(p.resumo, 320),
+    conteudo,
+    capa: imageUrl(p.capa, 'capa do post'),
+    capa_alt: str(p.capa_alt, 200),
+    categoria: str(p.categoria, 40),
+    autor: str(p.autor, 80),
+    publicado,
+    publicado_em,
+    seo_titulo: str(p.seo_titulo, 70),
+    seo_descricao: str(p.seo_descricao, 170),
+    leitura: readingMinutes(conteudo),
+  }
+}

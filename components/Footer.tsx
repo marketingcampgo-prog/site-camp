@@ -24,7 +24,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
 
         <div className="fg">
           <div>
-            <Image src="/assets/logo.svg" alt="CAMP Goiânia" width={170} height={52} unoptimized />
+            <Image className="flogo" src="/assets/logo-branco.png" alt="CAMP Goiânia - Círculo de Apoio à Aprendizagem Profissional" width={260} height={93} />
             <p>
               Círculo de Apoio à Aprendizagem Profissional de Goiânia. Há {yearsOfHistory()} anos preparando jovens para o
               primeiro emprego e transformando vidas em Goiânia.
@@ -45,6 +45,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
             <Link href="/contratar-jovem-aprendiz">Contratar jovem aprendiz</Link>
             <Link href="/contato#parceria">Seja parceiro</Link>
             <Link href="/historia">Quem somos</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/melhor-idade">Melhor Idade</Link>
           </nav>
 

@@ -9,12 +9,13 @@ import ConfigTab from './ConfigTab'
 import VagasTab from './VagasTab'
 import UsersTab from './UsersTab'
 import AccountTab from './AccountTab'
+import BlogTab from './BlogTab'
 
 type Role = 'admin' | 'vagas'
-type TabKey = 'ban' | 'cfg' | 'vag' | 'usr' | 'me'
+type TabKey = 'ban' | 'cfg' | 'vag' | 'blog' | 'usr' | 'me'
 
 const TAB_LABEL: Record<TabKey, string> = {
-  ban: 'Banners', cfg: 'Configurações do site', vag: 'Vagas', usr: 'Usuários', me: 'Minha conta',
+  ban: 'Banners', cfg: 'Configurações do site', vag: 'Vagas', blog: 'Blog', usr: 'Usuários', me: 'Minha conta',
 }
 
 interface AdminData {
@@ -88,7 +89,7 @@ export default function AdminApp() {
   if (booting) return <div className="adm"><p className="adm-boot">Carregando…</p></div>
   if (!data) return <div className="adm"><LoginPanel onDone={load} /></div>
 
-  const tabs: TabKey[] = isAdmin ? ['ban', 'cfg', 'vag', 'usr', 'me'] : ['vag', 'me']
+  const tabs: TabKey[] = isAdmin ? ['ban', 'cfg', 'vag', 'blog', 'usr', 'me'] : ['vag', 'me']
   const canSave = tab === 'vag' || (isAdmin && (tab === 'ban' || tab === 'cfg'))
 
   return (
@@ -114,10 +115,12 @@ export default function AdminApp() {
         {tab === 'ban' && isAdmin && <BannersTab banners={banners} setBanners={setBanners} flash={flash} />}
         {tab === 'cfg' && isAdmin && config && <ConfigTab config={config} setConfig={setConfig} />}
         {tab === 'vag' && <VagasTab vagas={vagas} setVagas={setVagas} />}
+        {tab === 'blog' && isAdmin && <BlogTab usuario={data.usuario} flash={flash} />}
         {tab === 'usr' && isAdmin && <UsersTab />}
         {tab === 'me' && <AccountTab />}
       </main>
 
+      {tab === 'blog' && msg && <div className="save"><span className={msg.ok ? 'ok' : 'er'} role="status">{msg.text}</span></div>}
       {canSave && (
         <div className="save">
           <button type="button" className="btn" onClick={save} disabled={saving}>Salvar e publicar no site</button>

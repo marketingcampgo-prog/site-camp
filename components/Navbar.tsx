@@ -100,7 +100,7 @@ export default function Navbar({ config }: { config: SiteConfig }) {
       <header className={`nav no-print${scrolled ? ' sc' : ''}`} id="nav">
         <div className="bar">
           <Link className="logo" href="/inicio" aria-label="CAMP Goiânia - página inicial">
-            <Image src="/assets/logo.svg" alt="CAMP Goiânia" width={170} height={52} priority unoptimized />
+            <Image src="/assets/logo-branco-curto.png" alt="CAMP Goiânia" width={146} height={52} priority />
           </Link>
 
           <button
@@ -160,6 +160,7 @@ export default function Navbar({ config }: { config: SiteConfig }) {
                 </div>
               </li>
               <li><Link href="/vagas-jovem-aprendiz" {...on('/vagas-jovem-aprendiz')}>Vagas</Link></li>
+              <li><Link href="/blog" className={pathname.startsWith('/blog') ? 'on' : undefined} aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Blog</Link></li>
               <li><Link href="/contato" {...on('/contato')}>Contato</Link></li>
             </ul>
 
