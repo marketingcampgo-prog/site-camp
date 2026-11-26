@@ -488,3 +488,27 @@ button.btn{font-family:'Open Sans',sans-serif}
 .sec:not(.bg-acc) .head .eb{color:var(--wine)}
 .t{letter-spacing:-.01em}
 .bg-soft{background:linear-gradient(180deg,#F7F9FC,#FBF6F4)}
+
+/* =====================================================================
+   V4 — Botões comuns: azul simples. Navbar e rodapé: SEMPRE o gradiente.
+   ===================================================================== */
+.btn{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{background:var(--accent2);border-color:var(--accent2);filter:none;box-shadow:0 12px 22px -12px rgba(34,77,99,.75)}
+.btn.outline{background:transparent;border-color:var(--blue);color:var(--blue)}
+.btn.outline:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.icard.alt .btn.outline{border-color:var(--wine);color:var(--wine)}.icard.alt .btn.outline:hover{background:var(--wine);color:#fff}
+.btn.solid{background:var(--peach);border-color:var(--peach);color:var(--wine)}
+.btn.disabled{background:transparent}
+
+.nav .btn.nb-fill,.nav .btn.nb-line,.foot .btn.nb-fill,.foot .btn.nb-line{background:var(--grad);border:1.5px solid transparent;color:#fff}
+.nav .btn.nb-fill:hover,.nav .btn.nb-line:hover,.foot .btn.nb-fill:hover,.foot .btn.nb-line:hover{background:var(--grad);border-color:transparent;color:#fff;filter:brightness(1.14);box-shadow:0 14px 26px -14px rgba(107,31,22,.8)}
+.foot .fcta .btn.nb-fill,.foot .fcta .btn.nb-line,.foot .fcta .btn.nb-fill:hover,.foot .fcta .btn.nb-line:hover{color:#fff}
+
+/* Cartão de chamada do rodapé: claro, para o gradiente dos botões aparecer */
+.foot .fcta{background:linear-gradient(120deg,#F1F6F9,#FBF1EE);border:1px solid var(--line);box-shadow:0 26px 50px -38px rgba(34,77,99,.6)}
+.foot .fcta h2{color:var(--ink)}.foot .fcta p{color:var(--mut)}
+.foot .fb{padding-right:68px}@media(max-width:620px){.foot .fb{padding-right:0;padding-bottom:84px}}
+
+/* "Inscrições Abertas" (navbar): contorno azul, como antes */
+.nav .btn.nb-line{background:#fff;border:1.5px solid var(--blue);color:var(--blue);filter:none}
+.nav .btn.nb-line:hover{background:var(--blue);border-color:var(--blue);color:#fff;filter:none;box-shadow:0 12px 22px -12px rgba(34,77,99,.75)}

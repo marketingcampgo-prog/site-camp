@@ -196,3 +196,14 @@ values (1003, $t$dicas-para-o-primeiro-curriculo$t$, $t$Dicas para o primeiro cu
 [Crie seu currículo grátis](/criar-curriculo) em poucos minutos e veja as [vagas de jovem aprendiz](/vagas-jovem-aprendiz).$t$, $t$/assets/exemplo/capa-3.jpg$t$, $t$Participantes em atividade do CAMP Goiânia$t$, $t$Carreira$t$, $t$Equipe CAMP$t$, true, now() - interval '11 days', $t$Dicas para o primeiro currículo (jovem aprendiz)$t$, $t$Dicas simples para montar o primeiro currículo e se candidatar a vagas de jovem aprendiz, mesmo sem experiência.$t$, 1)
 on conflict do nothing;
 
+
+-- 8) VAGAS DE TESTE (6 vagas ativas, só para ver o site). Exclua no painel > Vagas.
+insert into public.vagas (id, empresa, titulo, area, local, carga, link, ativa, ordem)
+values
+  (101::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Administrativo', 'Administrativo', 'Goiânia, GO', '4h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 1),
+  (102::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Atendimento ao Cliente', 'Comercial', 'Goiânia, GO', '4h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 2),
+  (103::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Logística', 'Logística', 'Goiânia, GO', '6h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 3),
+  (104::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Suporte de TI', 'Tecnologia', 'Goiânia, GO', '4h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 4),
+  (105::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Financeiro', 'Financeiro', 'Goiânia, GO', '4h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 5),
+  (106::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Marketing', 'Marketing', 'Goiânia, GO', '4h/dia · Seg a Sex', '', true, 6)
+on conflict (id) do nothing;
