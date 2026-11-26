@@ -89,9 +89,13 @@ node scripts/e2e.mjs            # testes do painel
 ## Plano da Vercel
 O plano gratuito (Hobby) é para uso pessoal/não comercial; confira os *Fair Use Guidelines*. Se alguém é pago para manter o site, tende a exigir o plano Pro.
 
-## Dados de exemplo
+## Banners e posts já cadastrados
 
-O final do `supabase/schema.sql` (seção 7) cadastra **3 banners e 3 posts de exemplo** (imagens em `public/assets/exemplo/`) para você ver o site completo. Só entram se as tabelas estiverem vazias. Para apagar: painel > Banners / Blog > Excluir. Depois, apague a seção 7 do arquivo antes de rodar o schema de novo, senão os exemplos voltam.
+O site já vem com **3 banners e 3 posts curtos** (imagens em `public/assets/exemplo/`):
+
+- Ao rodar o `supabase/schema.sql` (seção 7), eles são gravados no banco, só se as tabelas estiverem vazias. Aparecem no painel e você edita ou exclui normalmente.
+- Se o Supabase ainda não estiver configurado (ou estiver fora do ar), o site mostra os mesmos exemplos automaticamente, para nunca ficar vazio.
+- Depois de apagar os exemplos, remova a seção 7 do `schema.sql` antes de rodá-lo de novo, senão eles voltam.
 
 ## Blog
 

@@ -1,4 +1,5 @@
 import { rest, dbConfigured } from './supabase'
+import { EXAMPLE_BANNERS } from './exemplo'
 import {
   DEFAULT_CONFIG,
   DEFAULT_VAGAS,
@@ -18,7 +19,7 @@ export interface PublicSite {
 
 /** Dados públicos. Se o banco falhar, o site continua no ar com os valores padrão. */
 export async function getPublicSite(): Promise<PublicSite> {
-  const fallback: PublicSite = { config: DEFAULT_CONFIG, banners: [], vagas: DEFAULT_VAGAS.filter((v) => v.ativa) }
+  const fallback: PublicSite = { config: DEFAULT_CONFIG, banners: EXAMPLE_BANNERS, vagas: DEFAULT_VAGAS.filter((v) => v.ativa) }
   if (!dbConfigured()) return fallback
   try {
     const [cfg, banners, vagas] = await Promise.all([
