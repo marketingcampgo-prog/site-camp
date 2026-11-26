@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { SiteConfig } from '@/lib/site'
 import { ADDRESS, CNPJ, FOUNDED, MAPS_URL, telLink, whatsappLink, yearsOfHistory } from '@/lib/site'
 import { IconMail, IconPhone, IconPin, IconWhatsapp } from './icons'
@@ -24,7 +23,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
 
         <div className="fg">
           <div>
-            <Image className="flogo" src="/assets/logo-branco.png" alt="CAMP Goiânia - Círculo de Apoio à Aprendizagem Profissional" width={260} height={93} />
+            <span className="mlogo flogo" role="img" aria-label="CAMP Goiânia - Círculo de Apoio à Aprendizagem Profissional" />
             <p>
               Círculo de Apoio à Aprendizagem Profissional de Goiânia. Há {yearsOfHistory()} anos preparando jovens para o
               primeiro emprego e transformando vidas em Goiânia.

@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SiteConfig } from '@/lib/site'
@@ -100,7 +99,7 @@ export default function Navbar({ config }: { config: SiteConfig }) {
       <header className={`nav no-print${scrolled ? ' sc' : ''}`} id="nav">
         <div className="bar">
           <Link className="logo" href="/inicio" aria-label="CAMP Goiânia - página inicial">
-            <Image src="/assets/logo-branco-curto.png" alt="CAMP Goiânia" width={146} height={52} priority />
+            <span className="mlogo" role="img" aria-label="CAMP Goiânia" />
           </Link>
 
           <button
