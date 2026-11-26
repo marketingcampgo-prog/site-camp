@@ -48,17 +48,31 @@ export default async function Inicio() {
       </section>
 
       <section className="sec intro">
-        <div className="w tc">
-          <p className="eb rv">CAMP Goiânia · há {years} anos</p>
-          <h1 className="t big rv">Jovem Aprendiz em Goiânia: seja aprendiz ou contrate</h1>
-          <p className="lead rv">
-            Quer se tornar jovem aprendiz? Crie seu currículo, acompanhe as vagas e comece sua carreira com formação e
-            acolhimento. Quer contratar jovem aprendiz? Conheça os benefícios da Lei da Aprendizagem e conte com o CAMP
-            Goiânia.
-          </p>
-          <div className="acts rv" style={{ marginTop: 26 }}>
-            <Link className="btn" href="/jovem-aprendiz">Quero ser jovem aprendiz →</Link>
-            <Link className="btn outline" href="/contratar-jovem-aprendiz">Quero contratar jovem aprendiz</Link>
+        <div className="w">
+          <div className="ihead tc">
+            <p className="eb rv"><span className="edot" /> CAMP Goiânia · há {years} anos</p>
+            <h1 className="t big rv">
+              <span className="gt">Jovem Aprendiz em Goiânia</span>
+              <span className="sub">seja aprendiz ou contrate</span>
+            </h1>
+          </div>
+          <div className="iduo">
+            <article className="icard rv">
+              <h2>Quer se tornar jovem aprendiz?</h2>
+              <p>
+                Crie seu currículo, acompanhe as vagas e comece sua carreira com formação e acolhimento, com carteira
+                assinada e o apoio do CAMP Goiânia em cada etapa.
+              </p>
+              <Link className="btn" href="/jovem-aprendiz">Quero ser jovem aprendiz →</Link>
+            </article>
+            <article className="icard alt rv">
+              <h2>Quer contratar jovem aprendiz?</h2>
+              <p>
+                Conheça os benefícios da Lei da Aprendizagem e conte com o CAMP Goiânia para selecionar, formar e
+                acompanhar os jovens da sua empresa, sem burocracia.
+              </p>
+              <Link className="btn outline" href="/contratar-jovem-aprendiz">Quero contratar jovem aprendiz →</Link>
+            </article>
           </div>
         </div>
       </section>

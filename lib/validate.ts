@@ -20,7 +20,7 @@ const linkOrPath = (v: unknown, label: string) => {
 const imageUrl = (v: unknown, label: string) => {
   const s = str(v, 500)
   const prefix = storagePublicPrefix()
-  if (s === '' || /^https:\/\/[^\s]+$/i.test(s) || (prefix && s.startsWith(prefix))) return s
+  if (s === '' || /^https:\/\/[^\s]+$/i.test(s) || (prefix && s.startsWith(prefix)) || /^\/assets\/[\w./-]+$/.test(s)) return s
   throw bad(`Endereço de imagem inválido: ${label} (use https://)`)
 }
 

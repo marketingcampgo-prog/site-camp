@@ -17,8 +17,8 @@ export default function Footer({ config }: { config: SiteConfig }) {
             <p>Fale com o CAMP Goiânia. Orientamos jovens e empresas em cada etapa.</p>
           </div>
           <div className="acts">
-            <Link className="btn solid" href="/jovem-aprendiz">Quero ser jovem aprendiz</Link>
-            <Link className="btn ghost" href="/contratar-jovem-aprendiz">Quero contratar</Link>
+            <Link className="btn nb-fill" href="/jovem-aprendiz">Quero ser jovem aprendiz</Link>
+            <Link className="btn nb-line" href="/contratar-jovem-aprendiz">Quero contratar</Link>
           </div>
         </div>
 
@@ -29,7 +29,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
               Círculo de Apoio à Aprendizagem Profissional de Goiânia. Há {yearsOfHistory()} anos preparando jovens para o
               primeiro emprego e transformando vidas em Goiânia.
             </p>
-            <Social config={config} />
+            <Social config={config} whatsapp />
           </div>
 
           <nav aria-label="Para jovens">

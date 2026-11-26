@@ -167,8 +167,8 @@ export default function Navbar({ config }: { config: SiteConfig }) {
             <Social config={config} />
 
             <div className="ctas">
-              <Link className="btn" href="/scfv#inscricao"><i className="dot" />Inscrições Abertas</Link>
-              <Link className="btn solid" href="/contratar-jovem-aprendiz">Contrate um Aprendiz</Link>
+              <Link className="btn nb-line" href="/scfv#inscricao"><i className="dot" />Inscrições Abertas</Link>
+              <Link className="btn nb-fill" href="/contratar-jovem-aprendiz">Contrate um Aprendiz</Link>
             </div>
           </nav>
         </div>
