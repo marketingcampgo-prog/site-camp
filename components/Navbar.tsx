@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SiteConfig } from '@/lib/site'
-import { telLink, whatsappLink } from '@/lib/site'
-import { IconBulb, IconChevron, IconHeart, IconMega, IconPeople, IconPhone, IconUser, IconWhatsapp } from './icons'
+import { ADDRESS, MAPS_URL, telLink, whatsappLink } from '@/lib/site'
+import { IconBulb, IconChevron, IconHeart, IconMail, IconMega, IconPeople, IconPhone, IconPin, IconUser, IconWhatsapp } from './icons'
 import Social from './Social'
+import MegaContato from './MegaContato'
 
 const PROGRAM_PATHS = ['/jovem-aprendiz', '/scfv', '/melhor-idade']
 const DESKTOP = '(min-width: 1101px)'
@@ -16,8 +17,8 @@ export default function Navbar({ config }: { config: SiteConfig }) {
   const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [megaOpen, setMegaOpen] = useState(false)
-  const megaRef = useRef<HTMLLIElement>(null)
+  const [mega, setMega] = useState<'prog' | 'contato' | null>(null)
+  const megaRef = useRef<HTMLUListElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Barra encolhe ao rolar + linha de progresso de leitura.
@@ -35,7 +36,7 @@ export default function Navbar({ config }: { config: SiteConfig }) {
   // Fecha menus ao trocar de página.
   useEffect(() => {
     setMenuOpen(false)
-    setMegaOpen(false)
+    setMega(null)
   }, [pathname])
 
   // Bloqueia a rolagem da página com o menu lateral aberto (celular).
@@ -50,12 +51,12 @@ export default function Navbar({ config }: { config: SiteConfig }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setMegaOpen(false)
+        setMega(null)
         setMenuOpen(false)
       }
     }
     const onClick = (e: MouseEvent) => {
-      if (megaRef.current && !megaRef.current.contains(e.target as Node)) setMegaOpen(false)
+      if (megaRef.current && !megaRef.current.contains(e.target as Node)) setMega(null)
     }
     const mq = window.matchMedia(DESKTOP)
     const onMq = (e: MediaQueryListEvent) => e.matches && setMenuOpen(false)
@@ -69,14 +70,14 @@ export default function Navbar({ config }: { config: SiteConfig }) {
     }
   }, [])
 
-  const hoverOpen = useCallback(() => {
+  const hoverOpen = useCallback((k: 'prog' | 'contato') => {
     if (!window.matchMedia(DESKTOP).matches) return
     if (closeTimer.current) clearTimeout(closeTimer.current)
-    setMegaOpen(true)
+    setMega(k)
   }, [])
   const hoverClose = useCallback(() => {
     if (!window.matchMedia(DESKTOP).matches) return
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 140)
+    closeTimer.current = setTimeout(() => setMega(null), 140)
   }, [])
 
   const on = (path: string) => (pathname === path ? { className: 'on', 'aria-current': 'page' as const } : {})
@@ -85,16 +86,6 @@ export default function Navbar({ config }: { config: SiteConfig }) {
   return (
     <>
       <a className="skip" href="#main">Ir para o conteúdo</a>
-
-      <div className="topbar no-print">
-        <div className="w">
-          <a href={telLink(config.telefone)}><IconPhone width={14} height={14} /> {config.telefone}</a>
-          <a href={whatsappLink(config.whatsappGeral, 'Olá! Gostaria de falar com o CAMP Goiânia.')} target="_blank" rel="noopener noreferrer">
-            <IconWhatsapp width={14} height={14} /> WhatsApp
-          </a>
-          <span className="tb-end">Aprendizagem profissional em Goiânia desde 1973</span>
-        </div>
-      </div>
 
       <header className={`nav no-print${scrolled ? ' sc' : ''}`} id="nav">
         <div className="bar">
@@ -115,21 +106,20 @@ export default function Navbar({ config }: { config: SiteConfig }) {
           <div className={`ov${menuOpen ? ' open' : ''}`} onClick={() => setMenuOpen(false)} />
 
           <nav className={`menu${menuOpen ? ' open' : ''}`} id="menu" aria-label="Principal">
-            <ul>
+            <ul ref={megaRef}>
               <li><Link href="/inicio" {...on('/inicio')}>Início</Link></li>
               <li><Link href="/historia" {...on('/historia')}>História</Link></li>
               <li
-                ref={megaRef}
-                className={`has-mega${megaOpen ? ' open' : ''}`}
-                onMouseEnter={hoverOpen}
+                className={`has-mega${mega === 'prog' ? ' open' : ''}`}
+                onMouseEnter={() => hoverOpen('prog')}
                 onMouseLeave={hoverClose}
               >
                 <button
                   type="button"
                   className={`mt${programActive ? ' on' : ''}`}
                   aria-haspopup="true"
-                  aria-expanded={megaOpen}
-                  onClick={() => setMegaOpen((o) => !o)}
+                  aria-expanded={mega === 'prog'}
+                  onClick={() => setMega((m) => (m === 'prog' ? null : 'prog'))}
                 >
                   Programas <IconChevron className="chev" />
                 </button>
@@ -160,7 +150,52 @@ export default function Navbar({ config }: { config: SiteConfig }) {
               </li>
               <li><Link href="/vagas-jovem-aprendiz" {...on('/vagas-jovem-aprendiz')}>Vagas</Link></li>
               <li><Link href="/blog" className={pathname.startsWith('/blog') ? 'on' : undefined} aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Blog</Link></li>
-              <li><Link href="/contato" {...on('/contato')}>Contato</Link></li>
+              <li
+                className={`has-mega mega-c${mega === 'contato' ? ' open' : ''}`}
+                onMouseEnter={() => hoverOpen('contato')}
+                onMouseLeave={hoverClose}
+              >
+                <button
+                  type="button"
+                  className={`mt${pathname === '/contato' ? ' on' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={mega === 'contato'}
+                  onClick={() => setMega((m) => (m === 'contato' ? null : 'contato'))}
+                >
+                  Contato <IconChevron className="chev" />
+                </button>
+                <div className="mega">
+                  <div className="mcol">
+                    <h3><IconPhone /> Fale com o CAMP</h3>
+                    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                      <i><IconPin /></i>
+                      <span><b>{ADDRESS.street}</b><small>{ADDRESS.neighborhood}, {ADDRESS.city}, {ADDRESS.state}, {ADDRESS.zip}</small></span>
+                    </a>
+                    <a href={telLink(config.telefone)}>
+                      <i><IconPhone /></i>
+                      <span><b>{config.telefone}</b><small>Ligue para o CAMP Goiânia</small></span>
+                    </a>
+                    <a href={whatsappLink(config.whatsappGeral, 'Olá! Gostaria de falar com o CAMP Goiânia.')} target="_blank" rel="noopener noreferrer">
+                      <i><IconWhatsapp /></i>
+                      <span><b>WhatsApp</b><small>Atendimento para jovens e empresas</small></span>
+                    </a>
+                    <Link href="/contato">
+                      <i><IconMail /></i>
+                      <span><b>Página de contato</b><small>Mais formas de falar com a gente</small></span>
+                    </Link>
+                    <div className="mlinks">
+                      <Link href="/contratar-jovem-aprendiz">Contratar jovem aprendiz</Link>
+                      <Link href="/jovem-aprendiz">Ser jovem aprendiz</Link>
+                      <Link href="/doe">Doe via Pix</Link>
+                      <Link href="/transparencia">Transparência</Link>
+                    </div>
+                  </div>
+                  <div className="mside">
+                    <h3><IconMega /> Envie uma mensagem</h3>
+                    <MegaContato />
+                  </div>
+                </div>
+              </li>
             </ul>
 
             <Social config={config} />

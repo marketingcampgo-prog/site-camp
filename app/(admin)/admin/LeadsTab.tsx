@@ -18,7 +18,7 @@ export default function LeadsTab({ flash }: { flash: (t: string, ok: boolean) =>
     setLeads((x) => x && x.map((y) => (y.id === l.id ? { ...y, lido: !l.lido } : y)))
   }
   async function del(l: Lead) {
-    if (!confirm(`Excluir o contato de ${l.empresa}?`)) return
+    if (!confirm(`Excluir o contato de ${l.empresa || l.nome}?`)) return
     await api(`/api/admin/leads?id=${l.id}`, 'DELETE')
     setLeads((x) => x && x.filter((y) => y.id !== l.id))
   }
@@ -28,7 +28,7 @@ export default function LeadsTab({ flash }: { flash: (t: string, ok: boolean) =>
     <section>
       <div className="box top">
         <div>
-          <h2>Contatos de empresas {novos > 0 && <span className="pill-on">{novos} novo(s)</span>}</h2>
+          <h2>Contatos {novos > 0 && <span className="pill-on">{novos} novo(s)</span>}</h2>
           <p className="hint">Enviados pelo formulário “Contratar jovem aprendiz”. Contêm dados pessoais: use só para retornar o contato e exclua quando não precisar mais.</p>
         </div>
         <a className="btn o s" href="/api/admin/leads?format=csv" download>Baixar planilha (CSV)</a>
@@ -39,7 +39,7 @@ export default function LeadsTab({ flash }: { flash: (t: string, ok: boolean) =>
         <div className={`box lead${l.lido ? '' : ' new'}`} key={l.id}>
           <div className="top">
             <div>
-              <b>{l.empresa}</b> · {l.nome}
+              <b>{l.empresa || "Mensagem do menu"}</b> · {l.nome}
               <div className="hint">{new Date(l.criado).toLocaleString('pt-BR')}{l.origem && ` · ${l.origem}`}</div>
             </div>
             <div>

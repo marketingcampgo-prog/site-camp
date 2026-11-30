@@ -3,7 +3,6 @@ import type { SiteConfig } from '@/lib/site'
 import { ADDRESS, CNPJ, FOUNDED, MAPS_URL, telLink, whatsappLink, yearsOfHistory } from '@/lib/site'
 import { IconMail, IconPhone, IconPin, IconWhatsapp } from './icons'
 import Social from './Social'
-import BackToTop from './BackToTop'
 
 export default function Footer({ config }: { config: SiteConfig }) {
   const year = new Date().getFullYear()
@@ -74,7 +73,6 @@ export default function Footer({ config }: { config: SiteConfig }) {
           <span><Link href="/transparencia">Transparência</Link> · <Link href="/privacidade">Privacidade</Link> · Desde {FOUNDED.year}</span>
         </div>
       </div>
-      <BackToTop />
     </footer>
   )
 }

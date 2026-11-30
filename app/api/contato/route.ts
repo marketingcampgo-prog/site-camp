@@ -29,7 +29,8 @@ export const POST = handle(async (req) => {
   const funcionarios = Number.isFinite(Number(b.funcionarios)) && b.funcionarios !== '' ? Math.max(0, Math.min(1_000_000, Math.floor(Number(b.funcionarios)))) : null
   const aprendizes = Number.isFinite(Number(b.aprendizes)) && b.aprendizes !== '' ? Math.max(0, Math.min(100_000, Math.floor(Number(b.aprendizes)))) : null
 
-  if (!empresa) throw new HttpError(400, 'Informe o nome da empresa.')
+  const origem = str(b.origem, 60)
+  if (!empresa && !origem.startsWith('menu')) throw new HttpError(400, 'Informe o nome da empresa.')
   if (!nome) throw new HttpError(400, 'Informe seu nome.')
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new HttpError(400, 'E-mail inválido.')
   if (telefone.replace(/\D/g, '').length < 10) throw new HttpError(400, 'Informe um telefone com DDD.')
@@ -45,7 +46,7 @@ export const POST = handle(async (req) => {
     id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
     criado: new Date().toISOString(),
     empresa, nome, email, telefone, funcionarios, aprendizes, mensagem,
-    origem: str(b.origem, 60),
+    origem,
     lido: false,
   })
   return json({ ok: true })

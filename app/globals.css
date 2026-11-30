@@ -580,3 +580,46 @@ button.btn{font-family:'Open Sans',sans-serif}
 .doc{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}
 .doc small{color:var(--mut)}
 .foot .fb a{display:inline;padding:0;white-space:nowrap}.foot .fb span:last-child{text-align:right}
+
+/* V6 — ícones suaves e títulos menores em preto mais claro */
+.c1{background:#9A5B45}.c2{background:#7A3B36}.c3{background:#4E7F85}.c4{background:#3E6A82}.c5{background:#5E8A74}
+.ic{box-shadow:none}
+.site h3,.site .card h3,.site .qt h3,.site .pcard h3,.site .icard h2,.site .faq summary,.nav .mega h3,.nav .mega a b{color:#2F3347}
+.site .eb,.sec:not(.bg-acc) .head .eb{color:#555B70}
+.ihead .eb{color:#555B70;background:#F1F2F6}
+.site .head .lead,.site .qt p,.site .card p{color:#5A5F74}
+
+/* V7 — menos gradiente (só navbar, rodapé e "Inscrições Abertas!"), menu Contato, história */
+.phero{background:var(--blue)}
+.cta-band,.cvband,.nums{background:var(--blue)}
+.calc-out>div{background:var(--blue)}
+.bcard .bimg{background:#E9EEF3}
+.ihead .gt{background:none;-webkit-text-fill-color:currentColor;color:var(--blue)}
+.ihead .edot{background:var(--wine)}
+.cvband .in>p{margin-top:34px;line-height:1.85}
+.nav .mega-c .mega{width:min(900px,calc(100% - 56px));grid-template-columns:1.15fr 1fr}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.nav .mega .mlinks a{display:inline;padding:0;margin:0;font-size:14px;font-weight:600;color:var(--blue);background:none;transform:none}
+.nav .mega .mlinks a:hover{background:none;text-decoration:underline;transform:none}
+.mform{display:flex;flex-direction:column;gap:10px}
+.mform input:not([type=checkbox]),.mform textarea{width:100%;padding:11px 13px;border:1px solid #D4DBE4;border-radius:10px;font:400 14.5px 'Open Sans',sans-serif;background:#fff;color:var(--ink)}
+.mform textarea{resize:vertical;min-height:62px}
+.mform input:focus,.mform textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.mform .mf-ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut);line-height:1.4}
+.mform .mf-ok a{display:inline;padding:0;margin:0;color:var(--blue);text-decoration:underline;font-weight:600;background:none}
+.mform .mf-ok input{margin-top:2px}
+.mform .mf-err{margin:0;color:#9B2C2C;font-size:13px}
+.mform .btn{width:100%;justify-content:center}
+.mform.ok{padding:18px;border-radius:12px;background:#fff;gap:6px}.mform.ok b{color:var(--ink)}.mform.ok span{font-size:14px;color:var(--mut)}
+.mform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nav .mega-c .mside{background:#F4F7FA;border-left-color:var(--line)}
+.hist-txt p:not(.eb){text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.85;margin:0 0 16px}
+.mvv .card p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.75}
+.tl{list-style:none;margin:0 auto;padding:0;max-width:860px;display:flex;flex-direction:column;gap:22px;position:relative}
+.tl:before{content:"";position:absolute;left:41px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:start;position:relative}
+.tl .yr{z-index:1;justify-self:start;background:var(--blue);color:#fff;font:700 16px Quicksand,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 0 0 6px #fff}
+.tl p{margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.8;color:var(--mut)}
+.tl li>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px 8px}
+@media(max-width:620px){.tl:before{left:28px}.tl li{grid-template-columns:1fr;gap:8px}.nav .mega-c .mega{width:auto}}
+.hist-txt h2{margin-bottom:18px}
