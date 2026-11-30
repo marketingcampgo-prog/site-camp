@@ -7,9 +7,9 @@ import { cleanPost } from '@/lib/validate'
 
 export const dynamic = 'force-dynamic'
 
-/** Blog: somente o perfil Administrador. GET sem id = lista; GET ?id= = post completo. */
+/** Blog: perfis Administrador e Blog. GET sem id = lista; GET ?id= = post completo. */
 export const GET = handle(async (req) => {
-  await requireAuth(req, { role: 'admin' })
+  await requireAuth(req, { role: ['admin', 'blog'] })
   const id = new URL(req.url).searchParams.get('id')
   if (id) {
     const post = await getPostAdmin(Number(id))
@@ -20,7 +20,7 @@ export const GET = handle(async (req) => {
 })
 
 export const PUT = handle(async (req) => {
-  await requireAuth(req, { mutating: true, role: 'admin' })
+  await requireAuth(req, { mutating: true, role: ['admin', 'blog'] })
   const body = await readJson(req)
   const post = cleanPost(body.post)
   if (await slugTaken(post.slug, post.id)) throw new HttpError(400, 'Já existe um post com esse endereço (slug). Troque o endereço.')
@@ -30,7 +30,7 @@ export const PUT = handle(async (req) => {
 })
 
 export const DELETE = handle(async (req) => {
-  await requireAuth(req, { mutating: true, role: 'admin' })
+  await requireAuth(req, { mutating: true, role: ['admin', 'blog'] })
   const id = Number(new URL(req.url).searchParams.get('id'))
   if (!id) throw new HttpError(400, 'Post inválido.')
   await deletePost(id)

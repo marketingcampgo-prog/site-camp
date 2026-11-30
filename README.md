@@ -108,3 +108,24 @@ No painel (`/admin`), aba **Blog** (somente perfil Administrador): crie posts co
 
 ---
 Site desenvolvido por @thisisnoctra.
+
+## Novidades (fase de crescimento e SEO)
+
+**Variáveis de ambiente novas (opcionais)**
+- `NEXT_PUBLIC_GA_ID`: ID do Google Analytics (carrega só após consentimento do visitante).
+- `GOOGLE_SITE_VERIFICATION`: código de verificação do Google Search Console.
+
+**Banco de dados:** rode novamente `supabase/schema.sql` (seções 8 e 9: vagas de teste, papel `blog`, tabelas `leads` e `stats`).
+
+**Painel admin**
+- Papel `blog`: vê apenas Blog e Minha conta.
+- Aba **Conteúdo**: depoimentos, parceiros, números, galeria e documentos. Cada seção só aparece no site quando tiver conteúdo.
+- Aba **Contatos**: pedidos enviados pelo formulário de empresas (marcar como lido, excluir, exportar CSV).
+- Aba **Resumo**: métricas anônimas (sem cookies, respeita Do Not Track).
+- Aba **Configurações → Links extras**: canal do WhatsApp e link do perfil no Google.
+
+**Páginas novas:** documentos, salário e direitos, cota (com calculadora), benefícios de contratar, /doe, /transparencia e /privacidade.
+
+**LGPD:** a página /privacidade é um modelo e precisa de revisão jurídica antes de ir ao ar.
+
+**Não incluído:** cadastro do jovem e seus derivados (painel e exportação).

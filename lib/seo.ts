@@ -20,7 +20,7 @@ export function pageMetadata(opts: { title: string; description: string; path: s
 
 export const absolute = (path: string) => `${SITE_URL}${path}`
 
-export function organizationJsonLd(instagram: string, facebook: string, telefone: string) {
+export function organizationJsonLd(instagram: string, facebook: string, telefone: string, googlePerfil = '') {
   return {
     '@context': 'https://schema.org',
     '@type': ['NGO', 'EmploymentAgency'],
@@ -44,7 +44,7 @@ export function organizationJsonLd(instagram: string, facebook: string, telefone
       addressCountry: 'BR',
     },
     areaServed: { '@type': 'City', name: 'Goiânia' },
-    sameAs: [instagram, facebook].filter((u) => /^https?:\/\//.test(u)),
+    sameAs: [instagram, facebook, googlePerfil].filter((u) => /^https?:\/\//.test(u)),
   }
 }
 

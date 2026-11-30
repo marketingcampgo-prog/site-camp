@@ -43,7 +43,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
 
   return (
     <section className="bn" id="banners" aria-label="Destaques">
-      <div className="w">
+      <div className="bnfull">
         <div
           className={`bnc ${shape}`}
           role="region"

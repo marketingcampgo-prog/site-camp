@@ -3,7 +3,8 @@
 import type { SiteConfig } from '@/lib/site'
 
 export default function ConfigTab({ config, setConfig }: { config: SiteConfig; setConfig: (c: SiteConfig) => void }) {
-  const field = (key: keyof SiteConfig, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
+  type StrKey = 'prazoInscricao' | 'telefone' | 'whatsappVendas' | 'whatsappGeral' | 'instagram' | 'facebook' | 'inscricaoUrl' | 'canalWhatsapp' | 'googlePerfil'
+  const field = (key: StrKey, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
     <div>
       <label htmlFor={`c-${key}`}>{label}</label>
       <input id={`c-${key}`} type="text" value={config[key]} onChange={(e) => setConfig({ ...config, [key]: e.target.value })} {...props} />
@@ -26,6 +27,14 @@ export default function ConfigTab({ config, setConfig }: { config: SiteConfig; s
         <div className="row">
           {field('instagram', 'Instagram', { type: 'url', placeholder: 'https://www.instagram.com/...' })}
           {field('facebook', 'Facebook', { type: 'url', placeholder: 'https://www.facebook.com/...' })}
+        </div>
+      </div>
+      <div className="box">
+        <h2>Links extras</h2>
+        <p className="hint">Opcionais. Deixe em branco para esconder.</p>
+        <div className="row">
+          {field('canalWhatsapp', 'Canal/grupo de WhatsApp (avisos de vagas novas)', { type: 'url', placeholder: 'https://chat.whatsapp.com/... ou https://whatsapp.com/channel/...' })}
+          {field('googlePerfil', 'Perfil da empresa no Google (avaliações)', { type: 'url', placeholder: 'https://g.page/... ou link do Google Maps' }, 'Aparece no rodapé e na página de contato.')}
         </div>
       </div>
       <div className="box">

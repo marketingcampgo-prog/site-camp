@@ -9,7 +9,7 @@
 import http from 'node:http'
 
 const PORT = Number(process.env.PORT || 54321)
-const PK = { site_config: 'id', vagas: 'id', banners: 'id', admin_users: 'id', login_attempts: 'key', posts: 'id' }
+const PK = { site_config: 'id', vagas: 'id', banners: 'id', admin_users: 'id', login_attempts: 'key', posts: 'id', leads: 'id', stats: 'id' }
 const db = Object.fromEntries(Object.keys(PK).map((t) => [t, []]))
 const files = new Map()
 
@@ -26,7 +26,7 @@ function matches(row, key, expr) {
     const list = expr.slice(8, -1).split(',').map((x) => String(coerce(x.replace(/^"|"$/g, ''))))
     return !list.includes(String(val))
   }
-  if (expr.startsWith('gte.')) return Number(val) >= Number(expr.slice(4))
+  if (expr.startsWith('gte.')) { const x = expr.slice(4); return Number.isNaN(Number(x)) ? String(val) >= x : Number(val) >= Number(x) }
   return true
 }
 
@@ -68,6 +68,11 @@ const server = http.createServer(async (req, res) => {
         else db[table].push(item)
       }
       return send(res, 201)
+    }
+    if (req.method === 'PATCH') {
+      const body = JSON.parse(raw.toString() || '{}')
+      for (const r of pick(db[table])) Object.assign(r, body)
+      return send(res, 204)
     }
     if (req.method === 'DELETE') {
       const del = new Set(pick(db[table]))

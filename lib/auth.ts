@@ -142,7 +142,7 @@ export const envAdmin = () => ({
 })
 
 /* ---------- limite de tentativas (5 erros = 15 minutos de bloqueio, por IP) ---------- */
-const clientIp = (req: Request) =>
+export const clientIp = (req: Request) =>
   String(req.headers.get('x-vercel-forwarded-for') || req.headers.get('x-forwarded-for') || '?').split(',')[0].trim()
 
 const attemptKey = (req: Request) => 'fail:' + crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 32)
@@ -176,7 +176,7 @@ export const newTicket = (payload: Record<string, unknown>) => sign(payload, TIC
 interface AuthOptions {
   /** Exige o cabeçalho X-CSRF-Token (use em POST/PUT/DELETE). */
   mutating?: boolean
-  role?: Role
+  role?: Role | Role[]
 }
 
 export async function requireAuth(req: Request, opts: AuthOptions = {}): Promise<{ user: AdminUser; csrf: string }> {
@@ -188,6 +188,6 @@ export async function requireAuth(req: Request, opts: AuthOptions = {}): Promise
   if (!user) throw new HttpError(401, 'Faça login.')
   const csrf = p.c || ''
   if (opts.mutating && req.headers.get('x-csrf-token') !== csrf) throw new HttpError(403, 'Sessão expirada. Recarregue a página.')
-  if (opts.role && user.role !== opts.role) throw new HttpError(403, 'Você não tem permissão para isto.')
+  if (opts.role && ![opts.role].flat().includes(user.role)) throw new HttpError(403, 'Você não tem permissão para isto.')
   return { user, csrf }
 }

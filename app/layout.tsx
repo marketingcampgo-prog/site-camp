@@ -18,10 +18,12 @@ export const metadata: Metadata = {
   authors: [{ name: '@thisisnoctra' }],
   creator: '@thisisnoctra',
   formatDetection: { telephone: false },
+  // Google Search Console: defina GOOGLE_SITE_VERIFICATION (somente o código) na Vercel.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 }
 
 export const viewport: Viewport = {
-  themeColor: '#14144F',
+  themeColor: '#224D63',
   width: 'device-width',
   initialScale: 1,
 }

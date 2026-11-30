@@ -11,13 +11,15 @@ const supabaseOrigin = (() => {
   }
 })()
 
+const ga = !!process.env.NEXT_PUBLIC_GA_ID
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}${ga ? ' https://www.googletagmanager.com' : ''}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https: ${supabaseOrigin}`.trim(),
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${ga ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com' : ''}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -85,8 +85,8 @@ export const saveBanners = (b: Banner[]) => saveList('banners', b)
 
 /* ---------- Usuários do painel ---------- */
 
-export type Role = 'admin' | 'vagas'
-export const ROLES: Role[] = ['admin', 'vagas']
+export type Role = 'admin' | 'vagas' | 'blog'
+export const ROLES: Role[] = ['admin', 'vagas', 'blog']
 
 export interface AdminUser {
   id: string
@@ -155,3 +155,53 @@ export const saveAttempt = (a: Attempt) =>
 
 export const clearAttempt = (key: string) =>
   rest('login_attempts', { method: 'DELETE', query: `?key=eq.${encodeURIComponent(key)}`, prefer: 'return=minimal' })
+
+/* ---------- Contatos de empresas (leads) ---------- */
+
+export interface Lead {
+  id: number
+  criado: string
+  empresa: string
+  nome: string
+  email: string
+  telefone: string
+  funcionarios: number | null
+  aprendizes: number | null
+  mensagem: string
+  origem: string
+  lido: boolean
+}
+
+export const saveLead = (l: Lead) =>
+  rest('leads', { method: 'POST', query: '?on_conflict=id', prefer: 'resolution=merge-duplicates,return=minimal', body: l })
+
+export const listLeads = () =>
+  rest<Lead[]>('leads', { query: '?order=criado.desc&limit=1000&select=*', cache: 'no-store' })
+
+export const markLead = (id: number, lido: boolean) =>
+  rest('leads', { method: 'PATCH', query: `?id=eq.${Number(id)}`, prefer: 'return=minimal', body: { lido } })
+
+export const deleteLead = (id: number) =>
+  rest('leads', { method: 'DELETE', query: `?id=eq.${Number(id)}`, prefer: 'return=minimal' })
+
+/* ---------- Estatísticas agregadas ---------- */
+
+export async function bump(chave: string) {
+  const dia = new Date().toISOString().slice(0, 10)
+  const id = `${dia}|${chave}`
+  const cur = await rest<{ n: number }[]>('stats', { query: `?id=eq.${encodeURIComponent(id)}&select=n`, cache: 'no-store' })
+  await rest('stats', {
+    method: 'POST',
+    query: '?on_conflict=id',
+    prefer: 'resolution=merge-duplicates,return=minimal',
+    body: { id, dia, chave, n: (cur[0]?.n || 0) + 1 },
+  })
+}
+
+export async function statsSince(days: number) {
+  const from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10)
+  return rest<{ dia: string; chave: string; n: number }[]>('stats', {
+    query: `?dia=gte.${from}&order=dia.asc&limit=20000&select=dia,chave,n`,
+    cache: 'no-store',
+  })
+}

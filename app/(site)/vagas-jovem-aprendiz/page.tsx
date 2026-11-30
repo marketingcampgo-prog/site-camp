@@ -43,6 +43,12 @@ export default async function Vagas() {
             <li><span>Tire dúvidas com o CAMP pelo <a href={whatsappLink(config.whatsappGeral, 'Olá! Tenho dúvidas sobre as vagas de jovem aprendiz.')} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>.</span></li>
           </ol>
         </div>
+        {config.canalWhatsapp && (
+          <div className="chan rv">
+            <p><b>Receba avisos de vagas novas no WhatsApp.</b> Entre no canal do CAMP e não perca nenhuma oportunidade.</p>
+            <a className="btn wa" href={config.canalWhatsapp} target="_blank" rel="noopener noreferrer">Entrar no canal</a>
+          </div>
+        )}
       </Section>
     </>
   )

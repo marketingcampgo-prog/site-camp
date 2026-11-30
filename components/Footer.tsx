@@ -35,6 +35,8 @@ export default function Footer({ config }: { config: SiteConfig }) {
             <h3>Para jovens</h3>
             <Link href="/jovem-aprendiz">Como ser jovem aprendiz</Link>
             <Link href="/vagas-jovem-aprendiz">Vagas de jovem aprendiz</Link>
+            <Link href="/documentos-jovem-aprendiz">Documentos necessários</Link>
+            <Link href="/salario-e-direitos-jovem-aprendiz">Salário e direitos</Link>
             <Link href="/criar-curriculo">Criar currículo grátis</Link>
             <Link href="/scfv">Curso gratuito (SCFV)</Link>
           </nav>
@@ -42,6 +44,8 @@ export default function Footer({ config }: { config: SiteConfig }) {
           <nav aria-label="Para empresas e institucional">
             <h3>Para empresas</h3>
             <Link href="/contratar-jovem-aprendiz">Contratar jovem aprendiz</Link>
+            <Link href="/cota-jovem-aprendiz">Calculadora da cota</Link>
+            <Link href="/beneficios-contratar-jovem-aprendiz">Benefícios para empresas</Link>
             <Link href="/contato#parceria">Seja parceiro</Link>
             <Link href="/historia">Quem somos</Link>
             <Link href="/blog">Blog</Link>
@@ -60,13 +64,14 @@ export default function Footer({ config }: { config: SiteConfig }) {
               <IconWhatsapp /> <span>WhatsApp</span>
             </a>
             <Link className="fi" href="/contato"><IconMail /> <span>Fale conosco</span></Link>
-            <Link className="fi" href="/inicio#doacao">Doe via Pix</Link>
+            <Link className="fi" href="/doe">Doe via Pix</Link>
+            {config.googlePerfil && <a className="fi" href={config.googlePerfil} target="_blank" rel="noopener noreferrer">Avalie o CAMP no Google</a>}
           </div>
         </div>
 
         <div className="fb">
           <span>© {year} CAMP Goiânia · CNPJ {CNPJ}</span>
-          <span>Aprendizagem profissional em Goiânia desde {FOUNDED.year}</span>
+          <span><Link href="/transparencia">Transparência</Link> · <Link href="/privacidade">Privacidade</Link> · Desde {FOUNDED.year}</span>
         </div>
       </div>
       <BackToTop />

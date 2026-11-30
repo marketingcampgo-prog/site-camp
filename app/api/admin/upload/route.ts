@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 /** Recebe a imagem (corpo binário) e a envia ao bucket público "banners". */
 export const POST = handle(async (req) => {
-  await requireAuth(req, { mutating: true, role: 'admin' })
+  await requireAuth(req, { mutating: true, role: ['admin', 'blog'] })
   const mime = (req.headers.get('content-type') || '').split(';')[0].trim()
   const buf = Buffer.from(await req.arrayBuffer())
   if (!buf.length) throw new HttpError(400, 'Nenhuma imagem recebida.')

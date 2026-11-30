@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import { CtaBand } from '@/components/blocks'
+import CompanyForm from '@/components/CompanyForm'
 import { Card, Faq, Head, PageHero, Section } from '@/components/ui'
 import { IconBars, IconCase, IconDoc, IconPeople, IconShield, IconStar, IconWhatsapp } from '@/components/icons'
 import { getPublicSite } from '@/lib/db'
@@ -54,7 +55,13 @@ export default async function ContratarJovemAprendiz() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="contato-empresa">
+        <Head eyebrow="Fale com o CAMP" title="Quero contratar jovem aprendiz" lead="Deixe seus dados e a equipe retorna. Se preferir, chame direto no WhatsApp." />
+        <CompanyForm whatsapp={wa} />
+        <p className="note tc">Calcule também a <Link href="/cota-jovem-aprendiz"><b>cota de aprendizes</b></Link> da sua empresa.</p>
+      </Section>
+
+      <Section className="bg-soft">
         <Head eyebrow="Dúvidas frequentes" title="Perguntas sobre contratar jovem aprendiz" />
         <Faq items={FAQ_HIRE} />
       </Section>

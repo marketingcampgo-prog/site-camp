@@ -23,6 +23,12 @@ export function yearsOfHistory(now = new Date()): number {
   return years
 }
 
+export interface Depoimento { id: number; nome: string; papel: string; texto: string; foto: string }
+export interface Parceiro { id: number; nome: string; logo: string; link: string }
+export interface Numero { id: number; valor: string; rotulo: string }
+export interface FotoGaleria { id: number; img: string; alt: string }
+export interface Documento { id: number; titulo: string; ano: string; link: string }
+
 export interface SiteConfig {
   prazoInscricao: string
   telefone: string
@@ -31,6 +37,15 @@ export interface SiteConfig {
   instagram: string
   facebook: string
   inscricaoUrl: string
+  /** Link do canal/grupo de WhatsApp para avisar de vagas novas (opcional). */
+  canalWhatsapp: string
+  /** Link do perfil da empresa no Google (avaliações/Maps) (opcional). */
+  googlePerfil: string
+  depoimentos: Depoimento[]
+  parceiros: Parceiro[]
+  numeros: Numero[]
+  galeria: FotoGaleria[]
+  documentos: Documento[]
 }
 
 export interface Vaga {
@@ -61,6 +76,13 @@ export const DEFAULT_CONFIG: SiteConfig = {
   instagram: 'https://www.instagram.com/camp_go/',
   facebook: 'https://www.facebook.com/CampGoiania/?locale=pt_BR',
   inscricaoUrl: '',
+  canalWhatsapp: '',
+  googlePerfil: '',
+  depoimentos: [],
+  parceiros: [],
+  numeros: [],
+  galeria: [],
+  documentos: [],
 }
 
 export const DEFAULT_VAGAS: Vaga[] = [

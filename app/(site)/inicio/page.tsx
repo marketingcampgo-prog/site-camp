@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getPublicSite } from '@/lib/db'
 import { getPosts } from '@/lib/posts'
 import PostCard from '@/components/PostCard'
+import { Depoimentos, Numeros, Parceiros } from '@/components/prova'
 import { pageMetadata } from '@/lib/seo'
 import { yearsOfHistory } from '@/lib/site'
 import BannerCarousel from '@/components/BannerCarousel'
@@ -122,6 +123,8 @@ export default async function Inicio() {
         <p className="tc rv" style={{ marginTop: 36 }}><Link className="btn outline" href="/historia">Conheça mais sobre o CAMP →</Link></p>
       </Section>
 
+      <Numeros items={config.numeros} />
+
       <Pilares />
 
       {posts.length > 0 && (
@@ -163,6 +166,9 @@ export default async function Inicio() {
           </div>
         </div>
       </section>
+
+      <Depoimentos items={config.depoimentos} />
+      <Parceiros items={config.parceiros} />
 
       <section className="sec" id="doacao">
         <div className="w pix">

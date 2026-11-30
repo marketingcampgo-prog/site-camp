@@ -95,7 +95,7 @@ export function VagaCard({ v }: { v: Vaga }) {
         <li><IconClock />{v.carga}</li>
       </ul>
       {url ? (
-        <a className="btn outline" href={url} target="_blank" rel="noopener noreferrer">Candidatar-se</a>
+        <a className="btn outline" data-track="vaga" href={url} target="_blank" rel="noopener noreferrer">Candidatar-se</a>
       ) : (
         <span className="btn outline disabled">Candidatura em breve</span>
       )}

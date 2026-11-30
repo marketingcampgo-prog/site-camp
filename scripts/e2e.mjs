@@ -178,6 +178,71 @@ check('redefinir 2FA zera o cadastro', reset.json.usuarios.find((u) => u.id === 
 check('excluir usuário', (await a.call(`/api/admin/users?id=${maria.id}`, 'DELETE')).status === 200)
 check('sessão do usuário excluído deixa de valer', (await m.call('/api/admin/data')).status === 401)
 
+console.log('5c) Páginas de apoio, formulário de empresas, contatos, estatísticas, conteúdo e perfil blog')
+for (const slug of ['documentos-jovem-aprendiz', 'salario-e-direitos-jovem-aprendiz', 'cota-jovem-aprendiz', 'beneficios-contratar-jovem-aprendiz']) {
+  const r = await pub('/' + slug)
+  check(`/${slug} abre com h1, FAQ e canonical`, r.status === 200 && r.text.includes('<h1') && r.text.includes('"@type":"FAQPage"') && r.text.includes(`/${slug}"`), String(r.status))
+}
+check('calculadora da cota está na página', (await pub('/cota-jovem-aprendiz')).text.includes('Calculadora da cota'))
+check('tema inexistente = 404', (await pub('/tema-que-nao-existe')).status === 404)
+for (const path of ['/doe', '/transparencia', '/privacidade', '/blog']) check(`${path} = 200`, (await pub(path)).status === 200)
+const sm = (await pub('/sitemap.xml')).text
+check('sitemap lista as novas páginas', ['cota-jovem-aprendiz', 'documentos-jovem-aprendiz', '/doe', '/transparencia'].every((x) => sm.includes(x)))
+
+const lead = { empresa: 'Empresa Exemplo Ltda', nome: 'João', email: 'joao@exemplo.com', telefone: '(62) 99999-0000', funcionarios: 120, aprendizes: 6, mensagem: 'Quero contratar', aceite: true, t: 6000, origem: 'teste' }
+const pubPost = (path, body) => fetch(BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }))
+check('formulário: sem aceite é recusado (400)', (await pubPost('/api/contato', { ...lead, aceite: false })).status === 400)
+check('formulário: telefone inválido é recusado (400)', (await pubPost('/api/contato', { ...lead, telefone: '123' })).status === 400)
+check('formulário: e-mail inválido é recusado (400)', (await pubPost('/api/contato', { ...lead, email: 'xx' })).status === 400)
+await pubPost('/api/contato', { ...lead, site: 'http://spam.com', empresa: 'ROBO-ISCA' })
+await pubPost('/api/contato', { ...lead, t: 100, empresa: 'ROBO-RAPIDO' })
+check('sem login não lê os contatos (401)', (await new Client().call('/api/admin/leads')).status === 401)
+const l1 = await pubPost('/api/contato', lead)
+const l2 = await pubPost('/api/contato', { ...lead, empresa: '=HYPERLINK("http://x")', nome: 'Maria' })
+check('formulário válido grava (200)', l1.status === 200 && l2.status === 200)
+const leads = (await a.call('/api/admin/leads')).json.leads
+check('admin vê os contatos reais e não os de robôs', leads.length === 2 && !leads.some((x) => x.empresa.startsWith('ROBO')), String(leads?.length))
+const csv = await fetch(BASE + '/api/admin/leads?format=csv', { headers: { cookie: a.cookie } })
+const csvBuf = Buffer.from(await csv.arrayBuffer())
+const csvText = csvBuf.toString('utf8')
+check('CSV: cabeçalho, BOM e proteção contra fórmula', csv.status === 200 && csvBuf[0] === 0xef && csvBuf[1] === 0xbb && csvText.includes('"Data"') && csvText.includes("\"'=HYPERLINK"))
+check('marcar como lido', (await a.call('/api/admin/leads', 'PUT', { id: leads[0].id, lido: true })).status === 200 && (await a.call('/api/admin/leads')).json.leads.find((x) => x.id === leads[0].id).lido === true)
+check('excluir contato', (await a.call(`/api/admin/leads?id=${leads[1].id}`, 'DELETE')).status === 200 && (await a.call('/api/admin/leads')).json.leads.length === 1)
+for (let i = 0; i < 3; i++) await pubPost('/api/contato', lead)
+check('limite de envios por IP (429)', (await pubPost('/api/contato', lead)).status === 429)
+
+check('métrica de visita aceita (204)', (await fetch(BASE + '/api/m', { method: 'POST', body: JSON.stringify({ p: '/inicio' }) })).status === 204)
+await fetch(BASE + '/api/m', { method: 'POST', body: JSON.stringify({ c: 'whatsapp' }) })
+await fetch(BASE + '/api/m', { method: 'POST', body: JSON.stringify({ p: '/rota-aleatoria-' + Date.now() }) })
+const st = (await a.call('/api/admin/stats')).json
+check('estatísticas: visitas e cliques somados', st.visitas >= 2 && st.cliques.whatsapp >= 1 && st.top.some(([p]) => p === 'outras'), JSON.stringify(st).slice(0, 160))
+check('estatísticas só para admin', (await new Client().call('/api/admin/stats')).status === 401)
+
+const cur2 = (await a.call('/api/admin/data')).json
+const conteudo = { canalWhatsapp: 'https://chat.whatsapp.com/abc123', googlePerfil: 'https://g.page/camp-goiania', numeros: [{ id: 1, valor: '+9 mil', rotulo: 'jovens atendidos TESTE' }], depoimentos: [{ id: 2, nome: 'Ana Teste', papel: 'Ex-aprendiz', texto: 'Foi o meu primeiro emprego TESTE', foto: '' }], parceiros: [{ id: 3, nome: 'Empresa Parceira X', logo: up1.json.url, link: 'https://exemplo.com' }], galeria: [{ id: 4, img: up1.json.url, alt: 'Foto do curso TESTE' }], documentos: [{ id: 5, titulo: 'Relatório 2025 TESTE', ano: '2025', link: 'https://exemplo.com/rel.pdf' }] }
+const pc = await a.call('/api/admin/data', 'PUT', { config: { ...cur2.config, ...conteudo }, banners: cur2.banners, vagas: cur2.vagas })
+check('conteúdo (depoimentos, parceiros, galeria...) salva', pc.status === 200 && pc.json.config.depoimentos.length === 1, JSON.stringify(pc.json).slice(0, 120))
+check('conteúdo com URL perigosa é recusado', (await a.call('/api/admin/data', 'PUT', { config: { ...cur2.config, depoimentos: [{ id: 9, nome: 'x', texto: 'y', foto: 'javascript:alert(1)' }] }, banners: cur2.banners, vagas: cur2.vagas })).status === 400)
+const home2 = (await pub('/inicio')).text
+check('home mostra números, depoimento e parceiro', home2.includes('jovens atendidos TESTE') && home2.includes('primeiro emprego TESTE') && home2.includes('Empresa Parceira X'))
+check('história mostra a galeria', (await pub('/historia')).text.includes('Foto do curso TESTE'))
+check('transparência lista o documento', (await pub('/transparencia')).text.includes('Relatório 2025 TESTE'))
+check('vagas mostra o canal de WhatsApp', (await pub('/vagas-jovem-aprendiz')).text.includes('chat.whatsapp.com/abc123'))
+check('contato e dados estruturados trazem o perfil do Google', (await pub('/contato')).text.includes('g.page/camp-goiania'))
+check('botão flutuante de WhatsApp em todas as páginas', home2.includes('class="wafloat'))
+
+const mkb = await a.call('/api/admin/users', 'POST', { usuario: 'beto@camp.org.br', senha: 'senha-do-beto-forte', role: 'blog' })
+check('admin cria usuário com perfil blog', mkb.status === 200)
+const b = new Client()
+const lb = await b.login('beto@camp.org.br', 'senha-do-beto-forte')
+check('perfil blog entra com 2FA', lb.r2?.status === 200)
+check('perfil blog lista posts', (await b.call('/api/admin/posts')).status === 200)
+check('perfil blog envia imagens', (await b.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })).status === 200)
+check('perfil blog NÃO salva vagas/config (403)', (await b.call('/api/admin/data', 'PUT', { vagas: [], config: cur2.config, banners: [] })).status === 403)
+check('perfil blog NÃO vê contatos, estatísticas nem usuários (403)', [(await b.call('/api/admin/leads')).status, (await b.call('/api/admin/stats')).status, (await b.call('/api/admin/users')).status].every((x) => x === 403))
+const bid = (await a.call('/api/admin/users')).json.usuarios.find((u) => u.usuario === 'beto@camp.org.br').id
+check('excluir usuário blog', (await a.call(`/api/admin/users?id=${bid}`, 'DELETE')).status === 200)
+
 console.log('6) Troca de senha e bloqueio por tentativas')
 check('troca de senha exige a senha atual', (await a.call('/api/admin/password', 'POST', { atual: 'errada', nova: 'nova-senha-bem-forte' })).status === 400)
 check('troca de senha funciona', (await a.call('/api/admin/password', 'POST', { atual: ADMIN.senha, nova: 'nova-senha-bem-forte' })).status === 200)

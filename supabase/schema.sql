@@ -207,3 +207,37 @@ values
   (105::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Financeiro', 'Financeiro', 'Goiânia, GO', '4h/dia · Seg a Sex', 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', true, 5),
   (106::bigint, 'Empresa parceira (teste)', 'Jovem Aprendiz Marketing', 'Marketing', 'Goiânia, GO', '4h/dia · Seg a Sex', '', true, 6)
 on conflict (id) do nothing;
+
+-- =====================================================================
+-- 9) NOVIDADES: perfil "blog", contatos de empresas (leads) e estatísticas simples
+--    Seguro rodar de novo.
+-- =====================================================================
+alter table public.admin_users drop constraint if exists admin_users_role_check;
+alter table public.admin_users add constraint admin_users_role_check check (role in ('admin', 'vagas', 'blog'));
+
+-- Contatos enviados pelo formulário de EMPRESAS (nunca de jovens).
+create table if not exists public.leads (
+  id           bigint primary key,
+  criado       timestamptz not null default now(),
+  empresa      text not null default '',
+  nome         text not null default '',
+  email        text not null default '',
+  telefone     text not null default '',
+  funcionarios int,
+  aprendizes   int,
+  mensagem     text not null default '',
+  origem       text not null default '',
+  lido         boolean not null default false
+);
+create index if not exists leads_criado_idx on public.leads (criado desc);
+alter table public.leads enable row level security;
+
+-- Contadores agregados (sem dados pessoais): visitas por página e cliques.
+create table if not exists public.stats (
+  id     text primary key,          -- 'AAAA-MM-DD|chave'
+  dia    date not null,
+  chave  text not null,
+  n      int  not null default 0
+);
+create index if not exists stats_dia_idx on public.stats (dia desc);
+alter table public.stats enable row level security;

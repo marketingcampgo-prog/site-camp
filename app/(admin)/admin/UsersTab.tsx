@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
 
-interface User { id: string; usuario: string; role: 'admin' | 'vagas'; tfa: boolean; criado: string }
+interface User { id: string; usuario: string; role: 'admin' | 'vagas' | 'blog'; tfa: boolean; criado: string }
 type Resp = { usuarios: User[] }
 
 export default function UsersTab() {
   const [users, setUsers] = useState<User[]>([])
   const [nome, setNome] = useState('')
   const [senha, setSenha] = useState('')
-  const [role, setRole] = useState<'admin' | 'vagas'>('vagas')
+  const [role, setRole] = useState<'admin' | 'vagas' | 'blog'>('vagas')
 
   const run = useCallback(async (fn: () => Promise<Resp>, ok?: string) => {
     try {
@@ -34,13 +34,14 @@ export default function UsersTab() {
     <section>
       <div className="box">
         <h2>Novo usuário</h2>
-        <p className="hint"><b>Administrador</b> altera tudo. <b>Vagas</b> altera somente as vagas. No primeiro acesso, o usuário cadastra o próprio 2FA.</p>
+        <p className="hint"><b>Administrador</b> altera tudo. <b>Vagas</b> altera somente as vagas. <b>Blog</b> altera somente o blog. No primeiro acesso, o usuário cadastra o próprio 2FA.</p>
         <form className="row" onSubmit={create}>
           <div><label>Usuário (e-mail ou nome)</label><input type="text" required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="maria@camp.org.br" /></div>
           <div>
             <label>Perfil</label>
-            <select value={role} onChange={(e) => setRole(e.target.value as 'admin' | 'vagas')}>
+            <select value={role} onChange={(e) => setRole(e.target.value as 'admin' | 'vagas' | 'blog')}>
               <option value="vagas">Vagas (somente vagas)</option>
+              <option value="blog">Blog (somente o blog)</option>
               <option value="admin">Administrador (tudo)</option>
             </select>
           </div>
@@ -60,6 +61,7 @@ export default function UsersTab() {
                 <td>
                   <select value={u.role} onChange={(e) => run(() => api<Resp>('/api/admin/users', 'PUT', { id: u.id, role: e.target.value }))}>
                     <option value="vagas">Vagas</option>
+                    <option value="blog">Blog</option>
                     <option value="admin">Administrador</option>
                   </select>
                 </td>

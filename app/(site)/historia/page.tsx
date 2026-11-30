@@ -4,6 +4,8 @@ import JsonLd from '@/components/JsonLd'
 import { HistoriaCards, Pilares } from '@/components/blocks'
 import { PageHero, Section, Card } from '@/components/ui'
 import { IconNet } from '@/components/icons'
+import { Galeria } from '@/components/prova'
+import { getPublicSite } from '@/lib/db'
 import { HISTORY_FACTS } from '@/lib/content'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
 import { yearsOfHistory } from '@/lib/site'
@@ -14,8 +16,9 @@ export const metadata = pageMetadata({
   path: '/historia',
 })
 
-export default function Historia() {
+export default async function Historia() {
   const years = yearsOfHistory()
+  const { config } = await getPublicSite()
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([['Início', '/inicio'], ['História', '/historia']])} />
@@ -64,6 +67,7 @@ export default function Historia() {
       </Section>
 
       <Pilares />
+      <Galeria items={config.galeria} />
     </>
   )
 }

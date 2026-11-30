@@ -54,6 +54,9 @@ export default async function Contato() {
           </div>
           <a className="btn" href={whatsappLink(config.whatsappVendas, 'Olá! Gostaria de ser parceiro do CAMP Goiânia.')} target="_blank" rel="noopener noreferrer">Seja também um parceiro</a>
         </div>
+        {config.googlePerfil && (
+          <p className="note tc">Já conhece o CAMP? <a href={config.googlePerfil} target="_blank" rel="noopener noreferrer"><b>Avalie a gente no Google</b></a>.</p>
+        )}
         <p className="note">CNPJ {CNPJ}</p>
       </Section>
     </>

@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Post não encontrado | CAMP Goiânia', robots: { index: false } }
   const title = `${post.seo_titulo || post.titulo} | ${SITE_NAME}`
   const desc = description(post)
-  const image = post.capa || '/assets/og.jpg'
   return {
     title: { absolute: title },
     description: desc,
@@ -37,9 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.atualizado,
       authors: post.autor ? [post.autor] : undefined,
       section: post.categoria || undefined,
-      images: [{ url: image, alt: post.capa_alt || post.titulo }],
+      ...(post.capa ? { images: [{ url: post.capa, alt: post.capa_alt || post.titulo }] } : {}),
     },
-    twitter: { card: 'summary_large_image', title, description: desc, images: [image] },
+    twitter: { card: 'summary_large_image', title, description: desc, ...(post.capa ? { images: [post.capa] } : {}) },
   }
 }
 
@@ -56,7 +55,7 @@ export default async function PostPage({ params }: Props) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     headline: post.titulo.slice(0, 110),
     description: description(post),
-    image: [post.capa || absolute('/assets/og.jpg')],
+    image: [post.capa || absolute(`/blog/${post.slug}/opengraph-image`)],
     datePublished: post.publicado_em || post.atualizado,
     dateModified: post.atualizado,
     inLanguage: 'pt-BR',

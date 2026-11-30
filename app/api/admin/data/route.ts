@@ -11,12 +11,12 @@ export const dynamic = 'force-dynamic'
 export const GET = handle(async (req) => {
   const { user, csrf } = await requireAuth(req)
   const content = await getAdminContent()
-  const base = { usuario: user.usuario, role: user.role, csrf, vagas: content.vagas }
+  const base = { usuario: user.usuario, role: user.role, csrf, vagas: user.role === 'blog' ? [] : content.vagas }
   return json(user.role === 'admin' ? { ...base, config: content.config, banners: content.banners } : base)
 })
 
 export const PUT = handle(async (req) => {
-  const { user } = await requireAuth(req, { mutating: true })
+  const { user } = await requireAuth(req, { mutating: true, role: ['admin', 'vagas'] })
   const body = await readJson(req)
   const vagas = cleanVagas(body.vagas)
 

@@ -43,7 +43,44 @@ export function cleanConfig(input: unknown): SiteConfig {
     instagram: httpUrl(c.instagram, 'Instagram'),
     facebook: httpUrl(c.facebook, 'Facebook'),
     inscricaoUrl: httpUrl(c.inscricaoUrl, 'formulário de inscrição'),
+    canalWhatsapp: httpUrl(c.canalWhatsapp, 'canal de WhatsApp'),
+    googlePerfil: httpUrl(c.googlePerfil, 'perfil no Google'),
+    depoimentos: list(c.depoimentos, 30, 'depoimentos', (d, i) => ({
+      id: Number(d.id) || Date.now() + i,
+      nome: str(d.nome, 80),
+      papel: str(d.papel, 100),
+      texto: str(d.texto, 600),
+      foto: imageUrl(d.foto, 'foto do depoimento'),
+    })).filter((d) => d.nome && d.texto),
+    parceiros: list(c.parceiros, 60, 'parceiros', (d, i) => ({
+      id: Number(d.id) || Date.now() + i,
+      nome: str(d.nome, 80),
+      logo: imageUrl(d.logo, 'logo do parceiro'),
+      link: httpUrl(d.link, 'site do parceiro'),
+    })).filter((d) => d.nome),
+    numeros: list(c.numeros, 8, 'números', (d, i) => ({
+      id: Number(d.id) || Date.now() + i,
+      valor: str(d.valor, 20),
+      rotulo: str(d.rotulo, 60),
+    })).filter((d) => d.valor && d.rotulo),
+    galeria: list(c.galeria, 60, 'galeria', (d, i) => ({
+      id: Number(d.id) || Date.now() + i,
+      img: imageUrl(d.img, 'foto da galeria'),
+      alt: str(d.alt, 160),
+    })).filter((d) => d.img),
+    documentos: list(c.documentos, 100, 'documentos', (d, i) => ({
+      id: Number(d.id) || Date.now() + i,
+      titulo: str(d.titulo, 140),
+      ano: str(d.ano, 10),
+      link: httpUrl(d.link, 'link do documento'),
+    })).filter((d) => d.titulo && d.link),
   }
+}
+
+function list<T>(v: unknown, max: number, label: string, map: (o: Obj, i: number) => T): T[] {
+  if (v === undefined || v === null) return []
+  if (!Array.isArray(v) || v.length > max) throw bad(`Lista inválida: ${label} (máximo ${max})`)
+  return v.map((x, i) => map(obj(x), i))
 }
 
 export function cleanVagas(input: unknown): Vaga[] {

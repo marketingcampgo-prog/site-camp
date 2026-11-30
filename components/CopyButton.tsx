@@ -21,7 +21,7 @@ export default function CopyButton({ text, label = 'Copiar chave Pix' }: { text:
   }
 
   return (
-    <button type="button" className="btn" onClick={copy} aria-live="polite">
+    <button type="button" className="btn" data-track="pix" onClick={copy} aria-live="polite">
       {done ? 'Chave copiada ✓' : label}
     </button>
   )
