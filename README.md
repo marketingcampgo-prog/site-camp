@@ -45,7 +45,8 @@ alguém salva no painel `/admin`.
 | `SUPABASE_SECRET_KEY` | Secret key |
 | `SESSION_SECRET` | texto aleatório, 32+ caracteres. **Não troque depois** (protege os segredos do 2FA) |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | primeiro administrador (usado só enquanto não existir nenhum usuário) |
-| `NEXT_PUBLIC_SITE_URL` | `https://www.campgo.org.br` |
+| `NEXT_PUBLIC_SITE_URL` | endereço público do site. Em testes, use o endereço da Vercel (`https://seu-projeto.vercel.app`); ao migrar, `https://www.campgo.org.br` |
+| `SITE_NOINDEX` | `1` enquanto o site estiver em teste (bloqueia o Google); remova ou use `0` ao publicar no domínio oficial |
 4. **Deploy**. Depois, em *Settings > Domains*, adicione `www.campgo.org.br` (principal) e `campgo.org.br` (redireciona). **Não apague registros MX/TXT (e-mail).** Ao apontar o DNS, o Wix sai do ar.
 
 ## Parte 3: Primeiro acesso (2FA)

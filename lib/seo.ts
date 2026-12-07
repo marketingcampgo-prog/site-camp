@@ -5,7 +5,8 @@ const OG_IMAGE = { url: '/assets/og.jpg', width: 1200, height: 630, alt: 'CAMP G
 
 /** Metadados completos de uma página (title, description, canonical, Open Graph, Twitter). */
 export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
-  const { title, description, path, noindex } = opts
+  const noindex = opts.noindex || process.env.SITE_NOINDEX === '1'
+  const { title, description, path } = opts
   return {
     title: { absolute: title },
     description,
