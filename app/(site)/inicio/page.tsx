@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 import { yearsOfHistory } from '@/lib/site'
 import BannerCarousel from '@/components/BannerCarousel'
 import CopyButton from '@/components/CopyButton'
-import { Programas, Pilares, HistoriaCards, historyTitle } from '@/components/blocks'
+import { Programas, Pilares, HistoriaCards, historyTitle, ComoFunciona } from '@/components/blocks'
 import { Head, Section, VagasGrid } from '@/components/ui'
 import { IconBars, IconCase, IconPin, IconUser } from '@/components/icons'
 import { CNPJ } from '@/lib/site'
@@ -78,6 +78,17 @@ export default async function Inicio() {
         </div>
       </section>
 
+      <ComoFunciona
+        className="bg-soft"
+        eyebrow="Como funciona"
+        title="Do currículo ao [[primeiro emprego]] em 3 passos"
+        steps={[
+          { t: 'Crie seu currículo', p: <>Use a ferramenta gratuita do CAMP para montar seu currículo de jovem aprendiz em poucos minutos. <Link href="/criar-curriculo"><b>Criar currículo →</b></Link></> },
+          { t: 'Escolha uma vaga', p: <>Acompanhe as vagas anunciadas pelas empresas parceiras e candidate-se. <Link href="/vagas-jovem-aprendiz"><b>Ver vagas →</b></Link></> },
+          { t: 'Comece com acolhimento', p: <>O CAMP Goiânia orienta você na entrevista e acompanha sua formação. <Link href="/jovem-aprendiz"><b>Como funciona →</b></Link></> },
+        ]}
+      />
+
       <Programas />
 
       <section className="sec bg-acc" id="scfv">
@@ -110,14 +121,14 @@ export default async function Inicio() {
         <Head
           center={false}
           eyebrow="Oportunidades"
-          title="Vagas de Jovem Aprendiz abertas"
+          title="Vagas de [[Jovem Aprendiz]] abertas"
           lead="Confira as vagas de jovem aprendiz anunciadas pelas empresas parceiras do CAMP Goiânia."
         />
         <VagasGrid vagas={vagas} limit={3} />
         <p style={{ marginTop: 32 }}><Link className="btn" href="/vagas-jovem-aprendiz">Ver todas as vagas →</Link></p>
       </Section>
 
-      <Section className="bg-lav">
+      <Section>
         <Head eyebrow="Círculo de Apoio à Aprendizagem Profissional" title={historyTitle()} />
         <div className="g3"><HistoriaCards /></div>
         <p className="tc rv" style={{ marginTop: 36 }}><Link className="btn outline" href="/historia">Conheça mais sobre o CAMP →</Link></p>
@@ -128,8 +139,8 @@ export default async function Inicio() {
       <Pilares />
 
       {posts.length > 0 && (
-        <Section className="bg-soft" id="blog">
-          <Head eyebrow="Blog" title="Últimas do blog" lead="Dicas e novidades sobre jovem aprendiz, primeiro emprego e aprendizagem profissional." />
+        <Section id="blog">
+          <Head eyebrow="Blog" title="Últimas do [[blog]]" lead="Dicas e novidades sobre jovem aprendiz, primeiro emprego e aprendizagem profissional." />
           <div className="bgrid">{posts.map((p) => <PostCard key={p.id} post={p} />)}</div>
           <p className="tc" style={{ marginTop: 36 }}><Link className="btn outline" href="/blog">Ver todos os posts →</Link></p>
         </Section>

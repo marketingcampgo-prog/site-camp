@@ -3,14 +3,15 @@ import Link from 'next/link'
 import { PROGRAMS } from '@/lib/content'
 import { yearsOfHistory } from '@/lib/site'
 import { Card, Head, Section } from './ui'
+import type { ReactNode } from 'react'
 import {
   IconDoc, IconFamily, IconNet, IconPeople, IconPlus, IconShield, IconStar, IconBars,
 } from './icons'
 
 export function Pilares() {
   return (
-    <Section>
-      <Head eyebrow="Pilares" title="Fundamentais" />
+    <Section className="bg-soft">
+      <Head eyebrow="Pilares" title="[[Fundamentais]]" />
       <div className="g3">
         <Card icon={<IconShield />} color="c1" title="Garantia e Defesa de Direitos">Atuação alinhada ao Sistema de Garantia de Direitos para assegurar proteção integral e cidadania plena aos nossos atendidos.</Card>
         <Card icon={<IconBars />} color="c3" title="Desenvolvimento Profissional e Pessoal">Estímulo contínuo ao aprendizado prático e teórico, valorizando o potencial, os talentos e os objetivos de cada jovem.</Card>
@@ -47,7 +48,7 @@ export function Programas() {
       <div className="w">
         <Head
           eyebrow="Programas"
-          title="O que oferecemos aos jovens e à comunidade"
+          title="O que oferecemos aos [[jovens]] e à [[comunidade]]"
           lead="Três frentes que se completam: trabalho, convivência e cuidado, com foco na aprendizagem profissional em Goiânia."
         />
         <div className="pgrid">
@@ -91,3 +92,40 @@ export function CtaBand({ title, text, children }: { title: string; text: string
 }
 
 export const historyTitle = () => `${yearsOfHistory()} anos trabalhando pela juventude`
+
+/** Faixa com foto e texto sobre o azul do CAMP (sem inventar dados). */
+export function FotoBanda({ img, alt, eyebrow, title, text, href, cta, flip = false }: { img: string; alt: string; eyebrow: string; title: string; text: string; href: string; cta: string; flip?: boolean }) {
+  return (
+    <section className="sec fbsec">
+      <div className="w">
+        <div className={`fband rv${flip ? ' flip' : ''}`}>
+          <div className="fb-img"><Image src={img} alt={alt} fill sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="fb-txt">
+            <p className="eb">{eyebrow}</p>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <Link className="btn light" href={href}>{cta}</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Passo a passo em 3 etapas, com números grandes e linha de ligação. */
+export function ComoFunciona({ eyebrow, title, steps, className = '' }: { eyebrow: string; title: string; steps: { t: string; p: ReactNode }[]; className?: string }) {
+  return (
+    <Section className={className}>
+      <Head eyebrow={eyebrow} title={title} />
+      <ol className="how">
+        {steps.map((s, i) => (
+          <li className="rv" key={s.t} style={{ ['--d' as string]: `${i * 0.12}s` }}>
+            <span className="n">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}

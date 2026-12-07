@@ -50,11 +50,18 @@ export function Section({
   )
 }
 
+/** Destaca palavras marcadas com [[...]] em cor de destaque. */
+export function rich(text: string): ReactNode {
+  return text.split(/(\[\[.*?\]\])/g).map((part, i) =>
+    part.startsWith('[[') ? <em key={i}>{part.slice(2, -2)}</em> : part,
+  )
+}
+
 export function Head({ eyebrow, title, lead, center = true, as: Tag = 'h2' }: { eyebrow?: string; title: string; lead?: string; center?: boolean; as?: 'h1' | 'h2' }) {
   return (
     <div className={`head${center ? ' tc' : ''}`}>
       {eyebrow && <p className="eb rv">{eyebrow}</p>}
-      <Tag className="t rv">{title}</Tag>
+      <Tag className="t rv">{rich(title)}</Tag>
       {lead && <p className="lead rv">{lead}</p>}
     </div>
   )
@@ -87,12 +94,21 @@ export function VagaCard({ v }: { v: Vaga }) {
   const url = safeUrl(v.link)
   return (
     <article className="vcard rv">
-      <span className="vtag">{v.area || 'Vaga'}</span>
-      <h3>{v.titulo}</h3>
-      <p className="co">{v.empresa}</p>
+      <div className="vtop">
+        <span className="vtag">{v.area || 'Vaga'}</span>
+        {v.nova && <span className="vnew">Nova</span>}
+      </div>
+      <div className="vco">
+        {v.logo && /* eslint-disable-next-line @next/next/no-img-element */ <img className="vlogo" src={v.logo} alt="" width={44} height={44} loading="lazy" />}
+        <div>
+          <h3>{v.titulo}</h3>
+          <p className="co">{v.empresa}</p>
+        </div>
+      </div>
       <ul className="vmeta">
         <li><IconPin />{v.local}</li>
         <li><IconClock />{v.carga}</li>
+        {v.salario && <li className="vpay"><b>R$</b>{v.salario}</li>}
       </ul>
       {url ? (
         <a className="btn outline" data-track="vaga" href={url} target="_blank" rel="noopener noreferrer">Candidatar-se</a>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import { PageHero, Section, VagasGrid } from '@/components/ui'
+import { FotoBanda } from '@/components/blocks'
 import { getPublicSite } from '@/lib/db'
 import { absolute, breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
 import { whatsappLink } from '@/lib/site'
@@ -34,6 +35,15 @@ export default async function Vagas() {
           <Link href="/jovem-aprendiz"><b>como ser jovem aprendiz</b></Link>.
         </p>
       </Section>
+      <FotoBanda
+        img="/assets/p1.jpg"
+        alt="Jovens aprendizes estudando em grupo no CAMP Goiânia"
+        eyebrow="Primeiro emprego"
+        title="Sua carreira começa com formação e acolhimento"
+        text="Crie seu currículo grátis e acompanhe as vagas de jovem aprendiz das empresas parceiras do CAMP Goiânia."
+        href="/criar-curriculo"
+        cta="Criar currículo grátis"
+      />
       <Section>
         <div className="prose">
           <h2>Como se candidatar a uma vaga de jovem aprendiz</h2>

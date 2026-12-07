@@ -241,3 +241,10 @@ create table if not exists public.stats (
 );
 create index if not exists stats_dia_idx on public.stats (dia desc);
 alter table public.stats enable row level security;
+
+
+-- 10) Vagas: salário, logo e selo "Nova" (pode rodar de novo sem problema)
+alter table public.vagas add column if not exists salario text    not null default '';
+alter table public.vagas add column if not exists logo    text    not null default '';
+alter table public.vagas add column if not exists nova    boolean not null default false;
+update public.vagas set nova = true where id in (101, 102) and nova = false;

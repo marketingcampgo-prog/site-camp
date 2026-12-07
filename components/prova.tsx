@@ -3,6 +3,13 @@ import { Head, Section } from './ui'
 
 /** Blocos de credibilidade. Só aparecem quando há conteúdo cadastrado no painel (nada inventado). */
 
+/** Anima o número quando o valor tem a forma "+10 mil" ou "53 anos"; senão mostra como está. */
+function Count({ valor }: { valor: string }) {
+  const m = /^(\D*?)(\d+)(\D*)$/.exec(valor.trim())
+  if (!m) return <b>{valor}</b>
+  return <b className="rv" data-to={m[2]} data-p={m[1]} data-s={m[3]}>{valor}</b>
+}
+
 export function Numeros({ items }: { items: Numero[] }) {
   if (!items.length) return null
   return (
@@ -10,7 +17,7 @@ export function Numeros({ items }: { items: Numero[] }) {
       <div className="w">
         <ul>
           {items.map((n) => (
-            <li key={n.id} className="rv"><b>{n.valor}</b><span>{n.rotulo}</span></li>
+            <li key={n.id} className="rv"><Count valor={n.valor} /><span>{n.rotulo}</span></li>
           ))}
         </ul>
       </div>

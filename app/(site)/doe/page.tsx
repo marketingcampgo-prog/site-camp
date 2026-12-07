@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import CopyButton from '@/components/CopyButton'
-import { CtaBand } from '@/components/blocks'
+import { CtaBand, FotoBanda } from '@/components/blocks'
 import { Card, Head, PageHero, Section } from '@/components/ui'
 import { IconPeople, IconShield, IconStar } from '@/components/icons'
 import { getPublicSite } from '@/lib/db'
@@ -44,6 +44,15 @@ export default async function Doe() {
         </div>
       </Section>
 
+      <FotoBanda
+        img="/assets/p4.jpg"
+        alt="Jovens atendidos pelo CAMP Goiânia"
+        eyebrow="Faça parte"
+        title="Sua doação ajuda a abrir portas para o primeiro emprego"
+        text="O CAMP Goiânia sustenta programas de aprendizagem, convivência e oficinas com a ajuda da comunidade."
+        href="#pix"
+        cta="Ver chave Pix"
+      />
       <Section className="bg-soft">
         <Head eyebrow="Outras formas de ajudar" title="Você também pode contribuir de outras maneiras" />
         <div className="g3">

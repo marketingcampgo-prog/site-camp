@@ -57,6 +57,9 @@ export interface Vaga {
   carga: string
   link: string
   ativa: boolean
+  salario?: string
+  logo?: string
+  nova?: boolean
 }
 
 export interface Banner {
@@ -86,8 +89,8 @@ export const DEFAULT_CONFIG: SiteConfig = {
 }
 
 export const DEFAULT_VAGAS: Vaga[] = [
-  { id: 101, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Administrativo', area: 'Administrativo', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
-  { id: 102, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Atendimento ao Cliente', area: 'Comercial', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
+  { id: 101, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Administrativo', area: 'Administrativo', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', nova: true, link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
+  { id: 102, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Atendimento ao Cliente', area: 'Comercial', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', nova: true, link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
   { id: 103, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Logística', area: 'Logística', local: 'Goiânia, GO', carga: '6h/dia · Seg a Sex', link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
   { id: 104, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Suporte de TI', area: 'Tecnologia', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },
   { id: 105, empresa: 'Empresa parceira (teste)', titulo: 'Jovem Aprendiz Financeiro', area: 'Financeiro', local: 'Goiânia, GO', carga: '4h/dia · Seg a Sex', link: 'https://wa.me/556281970461?text=Ol%C3%A1!%20Quero%20me%20candidatar%20%C3%A0%20vaga%20de%20jovem%20aprendiz.', ativa: true },

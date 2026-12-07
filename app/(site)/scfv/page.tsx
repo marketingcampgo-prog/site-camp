@@ -41,7 +41,7 @@ export default async function Scfv() {
               <Link className="btn outline" href="/jovem-aprendiz">Conheça o Jovem Aprendiz</Link>
             </div>
           </div>
-          <Image src="/assets/p4.jpg" alt="Adolescentes do curso gratuito do CAMP Goiânia" width={726} height={371} priority sizes="(max-width: 900px) 100vw, 50vw" />
+          <Image src="/assets/scfv.jpg" alt="Adolescentes do curso gratuito do CAMP Goiânia" width={726} height={371} priority sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
       </Section>
       <section className="sec bg-acc" id="inscricao">
@@ -67,6 +67,27 @@ export default async function Scfv() {
           </div>
         </div>
       </section>
+
+      <Section>
+        <div className="split">
+          <div className="rv hist-txt">
+            <p className="eb">Concurso cultural</p>
+            <h2 className="t">Desenho e Pintura “Cerrado, Trabalho e Juventude”</h2>
+            <p>
+              O CAMP Goiânia promove o concurso de desenho e pintura “Cerrado, Trabalho e Juventude”, que valoriza o
+              talento dos jovens e premia os três primeiros colocados.
+            </p>
+            <ul className="list">
+              <li>1º lugar: R$ 500</li>
+              <li>2º lugar: R$ 250</li>
+              <li>3º lugar: R$ 150</li>
+            </ul>
+            <p>Regulamento, prazos e inscrição: fale com a equipe do CAMP.</p>
+            <a className="btn" href={whatsappLink(config.whatsappGeral, 'Olá! Gostaria de saber mais sobre o concurso Cerrado, Trabalho e Juventude.')} target="_blank" rel="noopener noreferrer">Saber mais pelo WhatsApp</a>
+          </div>
+          <Image src="/assets/p2.jpg" alt="Jovens participando de atividade do CAMP Goiânia" width={752} height={519} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+      </Section>
     </>
   )
 }

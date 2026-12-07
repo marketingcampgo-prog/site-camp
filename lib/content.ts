@@ -21,7 +21,7 @@ export const MSG_BE_APPRENTICE = 'Olá! Quero ser jovem aprendiz. Pode me orient
 export const PROGRAMS = [
   { href: '/jovem-aprendiz', img: 'p1', w: 752, h: 519, kicker: 'Aprendizagem Profissional', title: 'Jovem Aprendiz: formação e primeiro emprego', text: 'Pioneiro na capital, o CAMP Goiânia capacita e insere jovens como aprendizes administrativos, aliando teoria e prática nos termos da Lei da Aprendizagem (Lei nº 10.097/00).', cta: 'Como ser jovem aprendiz →' },
   { href: '/melhor-idade', img: 'p3', w: 689, h: 518, kicker: 'Melhor Idade', title: 'Iniciativas para a Terceira Idade', text: 'Estimulamos a autonomia e o bem-estar dos idosos por meio de oficinas práticas, como informática e culinária, focando em qualidade de vida e contínuo aprendizado.', cta: 'Conheça o programa →' },
-  { href: '/scfv', img: 'p4', w: 726, h: 371, kicker: 'Convivência e Vínculos', title: 'Inclusão e Desenvolvimento Social', text: 'Oferecemos cursos, oficinas e palestras para jovens, famílias e idosos em situação de vulnerabilidade, promovendo empoderamento e transformação social.', cta: 'Conheça o programa →' },
+  { href: '/scfv', img: 'scfv', w: 726, h: 371, kicker: 'Convivência e Vínculos', title: 'Inclusão e Desenvolvimento Social', text: 'Oferecemos cursos, oficinas e palestras para jovens, famílias e idosos em situação de vulnerabilidade, promovendo empoderamento e transformação social.', cta: 'Conheça o programa →' },
 ]
 
 export const HISTORY_FACTS = [

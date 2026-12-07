@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
-import PostCard from '@/components/PostCard'
+import PostCard, { FeaturedPost } from '@/components/PostCard'
 import { PageHero, Section } from '@/components/ui'
 import { getPosts } from '@/lib/posts'
 import { absolute, breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
@@ -30,9 +30,12 @@ export default async function Blog() {
       />
       <Section>
         {posts.length ? (
+          <>
+          {posts.length > 1 && <FeaturedPost post={posts[0]} />}
           <div className="bgrid">
-            {posts.map((p, i) => <PostCard key={p.id} post={p} priority={i < 3} />)}
+            {(posts.length > 1 ? posts.slice(1) : posts).map((p, i) => <PostCard key={p.id} post={p} priority={i < 3} />)}
           </div>
+          </>
         ) : (
           <p className="empty">
             Ainda não há publicações. Enquanto isso, veja <Link href="/jovem-aprendiz"><b>como ser jovem aprendiz</b></Link> ou{' '}

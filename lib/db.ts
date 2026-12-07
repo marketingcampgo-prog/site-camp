@@ -29,7 +29,7 @@ export async function getPublicSite(): Promise<PublicSite> {
         cache: PUBLIC_CACHE,
       }),
       rest<Vaga[]>('vagas', {
-        query: '?ativa=eq.true&order=ordem.asc&select=id,empresa,titulo,area,local,carga,link,ativa',
+        query: '?ativa=eq.true&order=ordem.asc&select=id,empresa,titulo,area,local,carga,link,ativa,salario,logo,nova',
         cache: PUBLIC_CACHE,
       }),
     ])
@@ -51,7 +51,7 @@ export async function getAdminContent() {
     rest<{ data: Partial<SiteConfig> }[]>('site_config', { query: '?id=eq.1&select=data', cache: 'no-store' }),
     rest<Banner[]>('banners', { query: '?order=ordem.asc&select=id,desktop,mobile,alt,link,ativo', cache: 'no-store' }),
     rest<Vaga[]>('vagas', {
-      query: '?order=ordem.asc&select=id,empresa,titulo,area,local,carga,link,ativa',
+      query: '?order=ordem.asc&select=id,empresa,titulo,area,local,carga,link,ativa,salario,logo,nova',
       cache: 'no-store',
     }),
   ])

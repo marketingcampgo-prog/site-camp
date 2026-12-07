@@ -96,6 +96,9 @@ export function cleanVagas(input: unknown): Vaga[] {
       carga: str(v.carga, 80),
       link: httpUrl(v.link, `link da vaga ${i + 1}`),
       ativa: v.ativa !== false,
+      salario: str(v.salario, 60),
+      logo: imageUrl(v.logo, `logo da vaga ${i + 1}`),
+      nova: v.nova === true,
     }
   })
 }

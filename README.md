@@ -129,3 +129,7 @@ Site desenvolvido por @thisisnoctra.
 **LGPD:** a página /privacidade é um modelo e precisa de revisão jurídica antes de ir ao ar.
 
 **Não incluído:** cadastro do jovem e seus derivados (painel e exportação).
+
+**Vagas (novo):** cada vaga pode ter salário/bolsa, logo da empresa e selo "Nova" (aba Vagas). Rode de novo o `supabase/schema.sql` (seção 10) para criar as colunas.
+
+**Destaque em títulos:** em `Head`, palavras entre `[[ ]]` aparecem na cor de destaque (ex.: `Vagas de [[Jovem Aprendiz]]`).

@@ -106,6 +106,10 @@ export default function Navbar({ config }: { config: SiteConfig }) {
           <div className={`ov${menuOpen ? ' open' : ''}`} onClick={() => setMenuOpen(false)} />
 
           <nav className={`menu${menuOpen ? ' open' : ''}`} id="menu" aria-label="Principal">
+            <div className="mshort">
+              <Link className="btn nb-fill" href="/jovem-aprendiz">Quero ser aprendiz</Link>
+              <Link className="btn nb-line" href="/contratar-jovem-aprendiz">Quero contratar</Link>
+            </div>
             <ul ref={megaRef}>
               <li><Link href="/inicio" {...on('/inicio')}>Início</Link></li>
               <li><Link href="/historia" {...on('/historia')}>História</Link></li>

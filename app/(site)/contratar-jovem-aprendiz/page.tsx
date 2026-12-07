@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
-import { CtaBand } from '@/components/blocks'
+import { ComoFunciona, CtaBand, FotoBanda } from '@/components/blocks'
 import CompanyForm from '@/components/CompanyForm'
 import { Card, Faq, Head, PageHero, Section } from '@/components/ui'
 import { IconBars, IconCase, IconDoc, IconPeople, IconShield, IconStar, IconWhatsapp } from '@/components/icons'
@@ -33,7 +33,7 @@ export default async function ContratarJovemAprendiz() {
       </PageHero>
 
       <Section>
-        <Head eyebrow="Por que contratar" title="Vantagens de contratar jovem aprendiz" />
+        <Head eyebrow="Por que contratar" title="Vantagens de [[contratar jovem aprendiz]]" />
         <div className="g3">
           <Card icon={<IconShield />} color="c1" title="Cumpra a cota legal">Empresas de médio e grande porte devem contratar aprendizes entre 5% e 15% das funções que exigem formação profissional (CLT, art. 429).</Card>
           <Card icon={<IconCase />} color="c4" title="FGTS reduzido">A alíquota de FGTS do contrato de aprendizagem é de 2%, menor que a dos demais contratos.</Card>
@@ -54,6 +54,27 @@ export default async function ContratarJovemAprendiz() {
           <p>Veja também <Link href="/jovem-aprendiz"><b>como funciona o programa Jovem Aprendiz</b></Link> e as <Link href="/vagas-jovem-aprendiz"><b>vagas já divulgadas</b></Link> pelas empresas parceiras do CAMP Goiânia.</p>
         </div>
       </Section>
+
+      <ComoFunciona
+        eyebrow="Como funciona"
+        title="Contratar jovem aprendiz em [[3 passos]]"
+        steps={[
+          { t: 'Fale com o CAMP', p: 'Envie o formulário ou chame no WhatsApp e conte quantos aprendizes a sua empresa precisa.' },
+          { t: 'Seleção e formação', p: 'O CAMP Goiânia apoia a seleção dos jovens e a formação teórica, nos termos da Lei da Aprendizagem.' },
+          { t: 'Contrato e acompanhamento', p: 'Com o contrato assinado, a equipe acompanha o jovem e a empresa ao longo da aprendizagem.' },
+        ]}
+      />
+
+      <FotoBanda
+        img="/assets/contratar.jpg"
+        alt="Jovens aprendizes do CAMP Goiânia"
+        eyebrow="Responsabilidade social"
+        title="Jovens preparados para a rotina da sua empresa"
+        text="Há mais de cinco décadas o CAMP Goiânia aproxima empresas e jovens, com formação e acolhimento em cada etapa."
+        href="#contato-empresa"
+        cta="Quero contratar"
+        flip
+      />
 
       <Section id="contato-empresa">
         <Head eyebrow="Fale com o CAMP" title="Quero contratar jovem aprendiz" lead="Deixe seus dados e a equipe retorna. Se preferir, chame direto no WhatsApp." />
