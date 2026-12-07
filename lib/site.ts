@@ -1,5 +1,15 @@
 /** Constantes do site: um só lugar para endereço, CNPJ, links e textos fixos. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.campgo.org.br').replace(/\/+$/, '')
+const DEFAULT_SITE_URL = 'https://www.campgo.org.br'
+/** Usa NEXT_PUBLIC_SITE_URL só se for um endereço http(s) válido (ignora "#", vazio, texto solto). */
+function siteUrl(): string {
+  const v = (process.env.NEXT_PUBLIC_SITE_URL || '').trim()
+  try {
+    const u = new URL(v)
+    if (u.protocol === 'http:' || u.protocol === 'https:') return u.origin
+  } catch { /* usa o padrão */ }
+  return DEFAULT_SITE_URL
+}
+export const SITE_URL = siteUrl()
 export const SITE_NAME = 'CAMP Goiânia'
 export const FOUNDED = { year: 1973, iso: '1973-06-01' }
 export const CNPJ = '01.283.274/0001-06'
