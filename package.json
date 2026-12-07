@@ -4,11 +4,10 @@
   "private": true,
   "author": "@thisisnoctra",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "tsc --noEmit",
-    "build:webpack": "next build --webpack"
+    "lint": "tsc --noEmit"
   },
   "engines": {
     "node": ">=20.9"
