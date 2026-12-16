@@ -14,9 +14,12 @@ interface Conf {
 }
 
 export function conf(): Conf | null {
-  const url = process.env.SUPABASE_URL
-  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
-  return url && key ? { url: url.replace(/\/+$/, ''), key } : null
+  // Limpa o que costuma vir errado ao colar no painel da hospedagem: espaços, aspas, quebras de linha e "/rest/v1".
+  const clean = (v?: string) => (v || '').replace(/[\r\n]/g, '').trim().replace(/^["']+|["']+$/g, '').trim()
+  let url = clean(process.env.SUPABASE_URL).replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '')
+  if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`
+  const key = clean(process.env.SUPABASE_SECRET_KEY) || clean(process.env.SUPABASE_SERVICE_ROLE_KEY)
+  return url && key ? { url, key } : null
 }
 
 export const dbConfigured = () => !!conf()
@@ -61,10 +64,13 @@ export async function rest<T = unknown>(table: string, opts: Options = {}): Prom
   if (!res.ok) {
     const detail = await res.text().catch(() => '')
     console.error(`[supabase] ${method} ${table} -> ${res.status} ${detail.slice(0, 300)}`)
-    throw new HttpError(
-      502,
-      `Erro ao acessar o banco de dados (${res.status}). Confira as chaves do Supabase e se o schema.sql foi executado.`,
-    )
+    const dica =
+      res.status === 401 || res.status === 403
+        ? 'A chave secreta foi recusada: confira SUPABASE_URL e SUPABASE_SECRET_KEY (devem ser do mesmo projeto).'
+        : res.status === 404
+          ? 'Tabela não encontrada: execute o schema.sql no mesmo projeto da chave.'
+          : 'Confira as chaves do Supabase e se o schema.sql foi executado.'
+    throw new HttpError(502, `Erro ao acessar o banco de dados (${res.status}). ${dica}`)
   }
   if (method === 'GET') return (await res.json()) as T
   return undefined as T

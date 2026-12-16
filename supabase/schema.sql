@@ -251,3 +251,12 @@ update public.vagas set nova = true where id in (101, 102) and nova = false;
 
 -- 11) Vagas: capa gerada (imagem) -- pode rodar de novo sem problema
 alter table public.vagas add column if not exists capa text not null default '';
+
+-- 12) Permissões da chave secreta (service_role). Projetos novos do Supabase não concedem acesso
+-- automático às tabelas criadas por SQL; sem isto o site recebe "permission denied" (erro 403/42501).
+-- Pode rodar de novo sem problema.
+grant usage on schema public to service_role;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;

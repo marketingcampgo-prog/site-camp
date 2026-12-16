@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SiteConfig } from '@/lib/site'
 import { ADDRESS, MAPS_URL, scfvStatus, telLink, whatsappLink } from '@/lib/site'
-import { IconBulb, IconChevron, IconHeart, IconMail, IconMega, IconPeople, IconPhone, IconPin, IconUser, IconWhatsapp } from './icons'
+import { IconBulb, IconChevron, IconInstagram, IconHeart, IconMail, IconMega, IconPeople, IconPhone, IconPin, IconUser, IconWhatsapp } from './icons'
 import Social from './Social'
 import MegaContato from './MegaContato'
 
@@ -93,6 +93,12 @@ export default function Navbar({ config }: { config: SiteConfig }) {
             <span className="mlogo" role="img" aria-label="CAMP Goiânia" />
           </Link>
 
+          <div className="mbar">
+            {/^https?:\/\//.test(config.instagram) && (
+              <a href={config.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do CAMP Goiânia"><IconInstagram /></a>
+            )}
+            <a href={whatsappLink(config.whatsappGeral, 'Olá! Gostaria de falar com o CAMP Goiânia.')} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><IconWhatsapp /></a>
+          </div>
           <button
             type="button"
             className="burger"

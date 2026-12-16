@@ -735,3 +735,40 @@ button.btn{font-family:'Open Sans',sans-serif}
 .s2-img::after{display:none}
 .scfv2.is-closed .s2-img{filter:none}
 .igstrip{padding-top:56px}
+
+/* V12 — mobile: sem rolagem lateral, navbar fixa, ícones e rodapé */
+html,body{overflow-x:clip;max-width:100%}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100}
+body{padding-top:76px}
+.mbar{display:none}
+@media(max-width:1100px){
+  .nav .bar{gap:4px;padding:0 14px}
+  .mbar{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .mbar a{display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}
+  .mbar a svg{width:23px;height:23px}
+  .mbar a:last-child{color:#157A3E}
+  .nav .burger{margin-left:0}
+  .nav .menu{bottom:auto;max-height:100dvh;gap:12px;padding:84px 22px 24px;border-bottom-left-radius:22px}
+  .nav .mshort{gap:8px}
+  .nav li>a,.nav li>button.mt{padding:13px 0}
+  .nav .menu>*:last-child{margin-bottom:0}
+}
+/* ícones: quadrado com o gradiente CAMP e traço branco, em todo o site */
+.ic,.ic.c1,.ic.c2,.ic.c3,.ic.c4,.ic.c5,.c1,.c2,.c3,.c4,.c5{background:linear-gradient(135deg,#224D63 0%,#6B1F16 100%);color:#fff}
+.ic svg,.ic svg *{stroke:currentColor}
+.qt:hover .ic,.card:hover .ic{background:linear-gradient(135deg,#224D63 0%,#6B1F16 100%);color:#fff}
+.nav .mega a i{background:linear-gradient(135deg,#224D63 0%,#6B1F16 100%);color:#fff}
+.nav .mega a i svg{stroke:currentColor}
+.igic{background:linear-gradient(135deg,#224D63 0%,#6B1F16 100%);color:#fff}
+/* rodapé no celular */
+@media(max-width:620px){
+  .foot .fg{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .foot .fg>div:first-child,.foot .fg>div:last-child{grid-column:1/-1}
+  .foot .fg>div:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .foot .fg>div:first-child p{max-width:34ch}
+  .foot h3,.foot h4{margin-bottom:12px}
+  .foot .fcta{text-align:center;padding:26px 20px}
+  .foot .fcta .acts{flex-direction:column}
+  .foot .fb{flex-direction:column;align-items:center;gap:10px;text-align:center;padding-bottom:96px}
+  .foot .fb>*{text-align:center}
+}
