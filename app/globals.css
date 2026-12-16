@@ -731,3 +731,6 @@ button.btn{font-family:'Open Sans',sans-serif}
 .ic svg{stroke-width:1.8}
 .qt:hover .ic,.card:hover .ic{background:var(--blue);color:#fff}
 .nav .mega a i{background:#E6EFF5;color:var(--blue)}
+/* foto do curso SCFV sempre colorida (sem filtro, sem tom de gradiente) */
+.s2-img::after{display:none}
+.scfv2.is-closed .s2-img{filter:none}

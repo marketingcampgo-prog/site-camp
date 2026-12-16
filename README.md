@@ -134,3 +134,11 @@ Site desenvolvido por @thisisnoctra.
 **Vagas (novo):** cada vaga pode ter salário/bolsa, logo da empresa e selo "Nova" (aba Vagas). Rode de novo o `supabase/schema.sql` (seção 10) para criar as colunas.
 
 **Destaque em títulos:** em `Head`, palavras entre `[[ ]]` aparecem na cor de destaque (ex.: `Vagas de [[Jovem Aprendiz]]`).
+
+
+## Atualizações recentes
+
+- **WhatsApp**: `WhatsApp principal` (home, botão flutuante, contato) e `WhatsApp das vagas` (botões "Candidatar-se") são campos separados em Admin → Configurações. Se já salvou valores no painel, eles prevalecem sobre os padrões do código.
+- **Inscrições do SCFV**: marque/desmarque "Inscrições abertas agora" e informe o prazo (dd/mm/aaaa). Passado o prazo, o site mostra "Inscrições encerradas" sozinho (botão do menu e bloco da home).
+- **Gerar capa da vaga**: em Admin → Vagas, o botão "Gerar capa" executa `scripts/gerar_capa.py` (Python 3 + `pip install pillow`). Se o servidor não tiver Python/Pillow, o site usa automaticamente um gerador interno (`next/og`) com a mesma arte. Rode a seção 11 de `supabase/schema.sql` (coluna `capa`).
+- **IA e buscadores**: `/llms.txt`, `robots.txt` com rastreadores de IA liberados, `sitemap.xml` e dados estruturados (Organization, FAQ, Article, JobPosting).
