@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SiteConfig } from '@/lib/site'
-import { ADDRESS, MAPS_URL, telLink, whatsappLink } from '@/lib/site'
+import { ADDRESS, MAPS_URL, scfvStatus, telLink, whatsappLink } from '@/lib/site'
 import { IconBulb, IconChevron, IconHeart, IconMail, IconMega, IconPeople, IconPhone, IconPin, IconUser, IconWhatsapp } from './icons'
 import Social from './Social'
 import MegaContato from './MegaContato'
@@ -205,7 +205,7 @@ export default function Navbar({ config }: { config: SiteConfig }) {
             <Social config={config} />
 
             <div className="ctas">
-              <Link className="btn nb-line" href="/scfv#inscricao"><i className="dot" />Inscrições Abertas</Link>
+              <Link className="btn nb-line" href="/scfv#inscricao"><i className={`dot${scfvStatus(config).aberto ? '' : ' off'}`} />{scfvStatus(config).aberto ? 'Inscrições Abertas' : 'Inscrições Encerradas'}</Link>
               <Link className="btn nb-fill" href="/contratar-jovem-aprendiz">Contrate um Aprendiz</Link>
             </div>
           </nav>

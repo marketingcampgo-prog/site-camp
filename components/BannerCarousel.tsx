@@ -48,7 +48,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           className={`bnc ${shape}`}
           role="region"
           aria-roledescription="carrossel"
-          aria-label="Destaques"
+          aria-label="Banners em destaque"
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
           onFocus={() => setHover(true)}

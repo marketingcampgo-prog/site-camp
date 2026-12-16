@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Vaga } from '@/lib/site'
-import { safeUrl } from '@/lib/site'
+import { vagaHref } from '@/lib/site'
 import { IconClock, IconPin } from './icons'
 
 export function PageHero({
@@ -90,10 +90,14 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   )
 }
 
-export function VagaCard({ v }: { v: Vaga }) {
-  const url = safeUrl(v.link)
+export function VagaCard({ v, whatsapp }: { v: Vaga; whatsapp: string }) {
+  const url = vagaHref(v, whatsapp)
   return (
     <article className="vcard rv">
+      {v.capa && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="vcapa" src={v.capa} alt={`Vaga: ${v.titulo} — ${v.empresa}`} width={1200} height={630} loading="lazy" decoding="async" />
+      )}
       <div className="vtop">
         <span className="vtag">{v.area || 'Vaga'}</span>
         {v.nova && <span className="vnew">Nova</span>}
@@ -119,12 +123,12 @@ export function VagaCard({ v }: { v: Vaga }) {
   )
 }
 
-export function VagasGrid({ vagas, limit }: { vagas: Vaga[]; limit?: number }) {
+export function VagasGrid({ vagas, limit, whatsapp }: { vagas: Vaga[]; limit?: number; whatsapp: string }) {
   const list = limit ? vagas.slice(0, limit) : vagas
   return (
     <div className="g3">
       {list.length ? (
-        list.map((v) => <VagaCard key={v.id} v={v} />)
+        list.map((v) => <VagaCard key={v.id} v={v} whatsapp={whatsapp} />)
       ) : (
         <p className="empty">
           Nenhuma vaga de jovem aprendiz divulgada no momento. Volte em breve ou{' '}

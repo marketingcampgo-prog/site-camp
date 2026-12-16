@@ -19,9 +19,11 @@ export default async function SiteShell({ children }: { children: ReactNode }) {
       <Navbar config={config} />
       <main id="main">{children}</main>
       <Footer config={config} />
+      <aside aria-label="Atalho para WhatsApp" className="no-print">
       <a className="wafloat no-print" href={whatsappLink(config.whatsappGeral, 'Olá! Gostaria de falar com o CAMP Goiânia.')} target="_blank" rel="noopener noreferrer" aria-label="Falar com o CAMP no WhatsApp">
         <IconWhatsapp />
       </a>
+      </aside>
       <RevealObserver />
       <Metrics />
       <AnalyticsConsent />
