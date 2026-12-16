@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { Vaga } from '@/lib/site'
-import { resizeImage, uploadImage } from './api'
+import { api, resizeImage, uploadImage } from './api'
 
 const FIELDS: { key: 'empresa' | 'titulo' | 'area' | 'local' | 'carga' | 'salario' | 'link'; label: string; full?: boolean }[] = [
   { key: 'empresa', label: 'Nome da empresa' },
@@ -35,6 +35,22 @@ export default function VagasTab({ vagas, setVagas }: { vagas: Vaga[]; setVagas:
       setMsg((e as Error).message)
     }
   }
+  const [busy, setBusy] = useState<number | null>(null)
+  async function gerarCapa(i: number) {
+    const v = vagas[i]
+    if (!v.titulo.trim()) return setMsg('Preencha o título da vaga antes de gerar a capa.')
+    setBusy(v.id)
+    setMsg('Gerando capa…')
+    try {
+      const r = await api<{ url: string; motor: string }>('/api/admin/vagas/capa', 'POST', { titulo: v.titulo, empresa: v.empresa, area: v.area, local: v.local, carga: v.carga })
+      update(i, { capa: r.url })
+      setMsg(`Capa gerada (${r.motor === 'python' ? 'script Python' : 'gerador interno'}). Clique em “Salvar e publicar”.`)
+    } catch (e) {
+      setMsg((e as Error).message)
+    } finally {
+      setBusy(null)
+    }
+  }
   const update = (i: number, patch: Partial<Vaga>) => setVagas(vagas.map((v, j) => (j === i ? { ...v, ...patch } : v)))
   return (
     <section>
@@ -65,6 +81,15 @@ export default function VagasTab({ vagas, setVagas }: { vagas: Vaga[]; setVagas:
               {v.logo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={v.logo} alt="" style={{ height: 44, display: 'block', margin: '6px 0' }} />}
               <input type="file" accept="image/*" onChange={(e) => logo(i, e.target.files?.[0])} />
               {v.logo && <button type="button" className="btn o s" onClick={() => update(i, { logo: '' })}>Remover logo</button>}
+            </div>
+          </div>
+          <div className="row">
+            <div className="full">
+              <label>Capa da vaga</label>
+              {v.capa && /* eslint-disable-next-line @next/next/no-img-element */ <img src={v.capa} alt={`Capa da vaga ${v.titulo}`} style={{ width: 'min(360px,100%)', borderRadius: 10, display: 'block', margin: '6px 0' }} />}
+              <button type="button" className="btn s" disabled={busy === v.id} onClick={() => gerarCapa(i)}>{v.capa ? 'Gerar capa novamente' : 'Gerar capa'}</button>{' '}
+              {v.capa && <button type="button" className="btn o s" onClick={() => update(i, { capa: '' })}>Remover capa</button>}
+              <small>Cria a imagem automaticamente com título, empresa, área, local e carga. Preencha os campos antes.</small>
             </div>
           </div>
           <div className="bar">

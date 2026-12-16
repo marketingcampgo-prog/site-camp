@@ -20,16 +20,28 @@ export default async function Vagas() {
     name: 'Vagas de jovem aprendiz em Goiânia',
     itemListElement: vagas.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: `${v.titulo} - ${v.empresa}`, url: absolute('/vagas-jovem-aprendiz') })),
   }
+  const postings = vagas.map((v) => ({
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: v.titulo,
+    description: `Vaga de jovem aprendiz${v.area ? ` na área ${v.area}` : ''} em ${v.local || 'Goiânia, GO'}, divulgada pelo CAMP Goiânia.${v.carga ? ` Carga horária: ${v.carga}.` : ''}`,
+    employmentType: 'PART_TIME',
+    hiringOrganization: { '@type': 'Organization', name: v.empresa || 'Empresa parceira do CAMP Goiânia' },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Goiânia', addressRegion: 'GO', addressCountry: 'BR' } },
+    directApply: false,
+    url: absolute('/vagas-jovem-aprendiz'),
+  }))
   return (
     <>
-      <JsonLd data={[breadcrumbJsonLd([['Início', '/inicio'], ['Vagas de Jovem Aprendiz', '/vagas-jovem-aprendiz']]), ...(vagas.length ? [itemList] : [])]} />
+      <JsonLd data={[breadcrumbJsonLd([['Início', '/inicio'], ['Vagas de Jovem Aprendiz', '/vagas-jovem-aprendiz']]), ...(vagas.length ? [itemList] : []), ...postings]} />
       <PageHero
         crumbs={[['Início', '/inicio'], ['Vagas de Jovem Aprendiz', '/vagas-jovem-aprendiz']]}
         title="Vagas de Jovem Aprendiz em Goiânia"
         text="Confira as vagas de jovem aprendiz anunciadas pelas empresas parceiras do CAMP Goiânia."
       />
       <Section className="bg-mint">
-        <VagasGrid vagas={vagas} />
+        <h2 className="sr-only">Vagas abertas</h2>
+        <VagasGrid vagas={vagas} whatsapp={config.whatsappVagas} />
         <p className="note">
           Ainda não tem currículo? <Link href="/criar-curriculo"><b>Crie o seu gratuitamente</b></Link>. Quer entender o programa? Veja{' '}
           <Link href="/jovem-aprendiz"><b>como ser jovem aprendiz</b></Link>.
@@ -50,7 +62,7 @@ export default async function Vagas() {
           <ol className="steps">
             <li><span>Crie seu currículo grátis na página <Link href="/criar-curriculo"><b>Criar currículo</b></Link>.</span></li>
             <li><span>Escolha a vaga e clique em <b>Candidatar-se</b>.</span></li>
-            <li><span>Tire dúvidas com o CAMP pelo <a href={whatsappLink(config.whatsappGeral, 'Olá! Tenho dúvidas sobre as vagas de jovem aprendiz.')} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>.</span></li>
+            <li><span>Tire dúvidas com o CAMP pelo <a href={whatsappLink(config.whatsappVagas, 'Olá! Tenho dúvidas sobre as vagas de jovem aprendiz.')} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>.</span></li>
           </ol>
         </div>
         {config.canalWhatsapp && (

@@ -22,10 +22,13 @@ const pages: [string, number, MetadataRoute.Sitemap[number]['changeFrequency']][
   ['/contato', 0.6, 'yearly'],
 ]
 
+export const revalidate = 300
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPostsForSitemap()
+  const now = new Date()
   return [
-    ...pages.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path}`, priority, changeFrequency })),
+    ...pages.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path}`, lastModified: now, priority, changeFrequency })),
     ...posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
       lastModified: new Date(p.atualizado),

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import ScfvBlock from '@/components/ScfvBlock'
 import JsonLd from '@/components/JsonLd'
 import { PageHero, Section } from '@/components/ui'
 import { getPublicSite } from '@/lib/db'
@@ -44,29 +45,7 @@ export default async function Scfv() {
           <Image src="/assets/scfv.jpg" alt="Adolescentes do curso gratuito do CAMP Goiânia" width={726} height={371} priority sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
       </Section>
-      <section className="sec bg-acc" id="inscricao">
-        <div className="w">
-          <div className="scfv-card rv">
-            <div>
-              <p className="eb">Inscrições Abertas!</p>
-              <h2>Inscrições para o Curso Gratuito de Inserção ao Mundo do Trabalho do SCFV</h2>
-              <p>
-                Nossas Inscrições para o SCFV - Serviço de Convivência e Fortalecimento de Vínculos - Paulo Henrique de Andrade
-                estão abertas até o dia <span>{config.prazoInscricao}</span> com Inscrições Online para o período Matutino e
-                Vespertino. Os requisitos mínimos são ter entre 15 a 17 anos de idade e estar matriculado no ensino público.
-              </p>
-              <div className="acts">
-                <a className="btn" href={inscricao} target="_blank" rel="noopener noreferrer">Inscreva-se agora →</a>
-              </div>
-            </div>
-            <div className="facts">
-              <div><b>Prazo</b><span>{config.prazoInscricao}</span></div>
-              <div><b>Períodos</b><span>Matutino e Vespertino</span></div>
-              <div><b>Requisitos</b><span>15 a 17 anos · ensino público</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScfvBlock config={config} href={inscricao} external id="inscricao" />
 
       <Section>
         <div className="split">

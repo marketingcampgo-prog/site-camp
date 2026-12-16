@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
-import { CtaBand } from '@/components/blocks'
+import { ComoFunciona, CtaBand } from '@/components/blocks'
 import { Faq, Head, PageHero, Section } from '@/components/ui'
 import { getPublicSite } from '@/lib/db'
 import { FAQ_JA, MSG_BE_APPRENTICE } from '@/lib/content'
@@ -53,17 +53,16 @@ export default async function JovemAprendiz() {
         </div>
       </Section>
 
-      <Section className="bg-soft">
-        <div className="prose">
-          <p className="eb">Passo a passo</p>
-          <h2 className="t">Como se tornar jovem aprendiz</h2>
-          <ol className="steps">
-            <li><span><b>Crie seu currículo.</b> Use a <Link href="/criar-curriculo"><b>ferramenta gratuita de currículo</b></Link> do CAMP e gere um PDF em poucos minutos.</span></li>
-            <li><span><b>Acompanhe as vagas.</b> Veja as <Link href="/vagas-jovem-aprendiz"><b>vagas de jovem aprendiz</b></Link> divulgadas pelas empresas parceiras e candidate-se.</span></li>
-            <li><span><b>Fale com o CAMP.</b> Tire dúvidas pelo <a href={whatsappLink(config.whatsappGeral, MSG_BE_APPRENTICE)} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a> ou na sede, no Setor Central, em Goiânia.</span></li>
-          </ol>
-        </div>
-      </Section>
+      <ComoFunciona
+        className="bg-soft"
+        eyebrow="Como funciona"
+        title="Do currículo ao [[primeiro emprego]] em 3 passos"
+        steps={[
+          { t: 'Crie seu currículo', p: <>Use a ferramenta gratuita do CAMP para montar seu currículo de jovem aprendiz em poucos minutos. <Link href="/criar-curriculo"><b>Criar currículo →</b></Link></> },
+          { t: 'Escolha uma vaga', p: <>Acompanhe as vagas anunciadas pelas empresas parceiras e candidate-se. <Link href="/vagas-jovem-aprendiz"><b>Ver vagas →</b></Link></> },
+          { t: 'Comece com acolhimento', p: <>O CAMP Goiânia orienta você na entrevista e acompanha sua formação. Tire dúvidas pelo <a href={whatsappLink(config.whatsappGeral, MSG_BE_APPRENTICE)} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>.</> },
+        ]}
+      />
 
       <Section>
         <Head eyebrow="Dúvidas frequentes" title="Perguntas sobre ser jovem aprendiz" />

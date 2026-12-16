@@ -27,6 +27,7 @@ export default async function Contato() {
         text="Jovem aprendiz, empresas, famílias e parceiros: estamos prontos para atender você em Goiânia."
       />
       <Section>
+        <h2 className="sr-only">Canais de atendimento</h2>
         <div className="g3">
           <div className="card rv">
             <div className="ic c3"><IconPhone /></div>

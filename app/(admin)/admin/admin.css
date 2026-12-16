@@ -58,4 +58,4 @@ body.site:has(.adm){background:#F3F5FA}
 .lead.new{border-left:4px solid #C2410C}.lead .msg{white-space:pre-wrap;background:#F6F7FB;padding:10px 12px;border-radius:10px;margin-top:8px}
 .tbl{width:100%;border-collapse:collapse}.tbl td{padding:8px 4px;border-bottom:1px solid #EEF0F6}
 .big{font-size:18px;margin:8px 0}.big b{font-size:34px}
-.spark{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px}.spark i{flex:1;background:linear-gradient(180deg,#224D63,#6B1F16);border-radius:3px 3px 0 0;min-width:3px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px}.spark i{flex:1;background:linear-gradient(180deg,#224D63,#2F7396);border-radius:3px 3px 0 0;min-width:3px}

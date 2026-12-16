@@ -8,7 +8,9 @@ import { pageMetadata } from '@/lib/seo'
 import { yearsOfHistory } from '@/lib/site'
 import BannerCarousel from '@/components/BannerCarousel'
 import CopyButton from '@/components/CopyButton'
-import { Programas, Pilares, HistoriaCards, historyTitle, ComoFunciona } from '@/components/blocks'
+import { Programas, Pilares, HistoriaCards, historyTitle } from '@/components/blocks'
+import InstagramStrip from '@/components/InstagramStrip'
+import ScfvBlock from '@/components/ScfvBlock'
 import { Head, Section, VagasGrid } from '@/components/ui'
 import { IconBars, IconCase, IconPin, IconUser } from '@/components/icons'
 import { CNPJ } from '@/lib/site'
@@ -78,44 +80,9 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <ComoFunciona
-        className="bg-soft"
-        eyebrow="Como funciona"
-        title="Do currículo ao [[primeiro emprego]] em 3 passos"
-        steps={[
-          { t: 'Crie seu currículo', p: <>Use a ferramenta gratuita do CAMP para montar seu currículo de jovem aprendiz em poucos minutos. <Link href="/criar-curriculo"><b>Criar currículo →</b></Link></> },
-          { t: 'Escolha uma vaga', p: <>Acompanhe as vagas anunciadas pelas empresas parceiras e candidate-se. <Link href="/vagas-jovem-aprendiz"><b>Ver vagas →</b></Link></> },
-          { t: 'Comece com acolhimento', p: <>O CAMP Goiânia orienta você na entrevista e acompanha sua formação. <Link href="/jovem-aprendiz"><b>Como funciona →</b></Link></> },
-        ]}
-      />
-
       <Programas />
 
-      <section className="sec bg-acc" id="scfv">
-        <div className="w">
-          <div className="scfv-card rv">
-            <div>
-              <p className="eb">Inscrições Abertas!</p>
-              <h2>Inscrições para o Curso Gratuito de Inserção ao Mundo do Trabalho do SCFV</h2>
-              <p>
-                Nossas Inscrições para o SCFV - Serviço de Convivência e Fortalecimento de Vínculos - Paulo Henrique de
-                Andrade estão abertas até o dia <span>{config.prazoInscricao}</span> com Inscrições Online para o período
-                Matutino e Vespertino. Os requisitos mínimos são ter entre 15 a 17 anos de idade e estar matriculado no
-                ensino público.
-              </p>
-              <div className="acts">
-                <Link className="btn" href="/scfv#inscricao">Inscreva-se agora →</Link>
-                <Link className="btn outline" href="/scfv">Saiba mais</Link>
-              </div>
-            </div>
-            <div className="facts">
-              <div><b>Prazo</b><span>{config.prazoInscricao}</span></div>
-              <div><b>Períodos</b><span>Matutino e Vespertino</span></div>
-              <div><b>Requisitos</b><span>15 a 17 anos · ensino público</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScfvBlock config={config} href="/scfv#inscricao" id="scfv" showMore />
 
       <Section className="bg-mint" id="vagas">
         <Head
@@ -124,7 +91,7 @@ export default async function Inicio() {
           title="Vagas de [[Jovem Aprendiz]] abertas"
           lead="Confira as vagas de jovem aprendiz anunciadas pelas empresas parceiras do CAMP Goiânia."
         />
-        <VagasGrid vagas={vagas} limit={3} />
+        <VagasGrid vagas={vagas} limit={3} whatsapp={config.whatsappVagas} />
         <p style={{ marginTop: 32 }}><Link className="btn" href="/vagas-jovem-aprendiz">Ver todas as vagas →</Link></p>
       </Section>
 
@@ -180,6 +147,8 @@ export default async function Inicio() {
 
       <Depoimentos items={config.depoimentos} />
       <Parceiros items={config.parceiros} />
+
+      <InstagramStrip config={config} />
 
       <section className="sec" id="doacao">
         <div className="w pix">

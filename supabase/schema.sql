@@ -248,3 +248,6 @@ alter table public.vagas add column if not exists salario text    not null defau
 alter table public.vagas add column if not exists logo    text    not null default '';
 alter table public.vagas add column if not exists nova    boolean not null default false;
 update public.vagas set nova = true where id in (101, 102) and nova = false;
+
+-- 11) Vagas: capa gerada (imagem) -- pode rodar de novo sem problema
+alter table public.vagas add column if not exists capa text not null default '';
