@@ -1,5 +1,5 @@
 import { HttpError, storagePublicPrefix } from './supabase'
-import type { Banner, SiteConfig, Vaga } from './site'
+import { DEFAULT_CONFIG, type Banner, type SiteConfig, type Vaga } from './site'
 
 const bad = (msg: string) => new HttpError(400, msg)
 
@@ -40,6 +40,8 @@ export function cleanConfig(input: unknown): SiteConfig {
     telefone: str(c.telefone, 30),
     whatsappVendas: whatsapp(c.whatsappVendas, 'vendas'),
     whatsappGeral: whatsapp(c.whatsappGeral, 'geral'),
+    whatsappVagas: whatsapp(c.whatsappVagas || DEFAULT_CONFIG.whatsappVagas, 'vagas'),
+    scfvAberto: c.scfvAberto !== false,
     instagram: httpUrl(c.instagram, 'Instagram'),
     facebook: httpUrl(c.facebook, 'Facebook'),
     inscricaoUrl: httpUrl(c.inscricaoUrl, 'formulário de inscrição'),
@@ -99,6 +101,7 @@ export function cleanVagas(input: unknown): Vaga[] {
       salario: str(v.salario, 60),
       logo: imageUrl(v.logo, `logo da vaga ${i + 1}`),
       nova: v.nova === true,
+      capa: imageUrl(v.capa, `capa da vaga ${i + 1}`),
     }
   })
 }

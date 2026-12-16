@@ -129,7 +129,7 @@ const after = (await a.call('/api/admin/data')).json
 check('...mas config e banners NÃO mudam (mesmo enviando por fora)', after.config.telefone === '(62) 3000-0000' && after.banners.length === 3)
 check('vaga foi alterada pela Maria', after.vagas[0].empresa === 'Editada por Maria')
 check('perfil vagas não gerencia usuários (403)', (await m.call('/api/admin/users')).status === 403)
-check('perfil vagas não envia imagens (403)', (await m.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })).status === 403)
+check('perfil vagas envia imagens (logo e capa das vagas)', (await m.call('/api/admin/upload', 'POST', img, { raw: true, headers: { 'Content-Type': 'image/jpeg' } })).status === 200)
 
 console.log('5b) Blog')
 check('perfil vagas não acessa o blog (403)', (await m.call('/api/admin/posts')).status === 403)
@@ -242,6 +242,19 @@ check('perfil blog NÃO salva vagas/config (403)', (await b.call('/api/admin/dat
 check('perfil blog NÃO vê contatos, estatísticas nem usuários (403)', [(await b.call('/api/admin/leads')).status, (await b.call('/api/admin/stats')).status, (await b.call('/api/admin/users')).status].every((x) => x === 403))
 const bid = (await a.call('/api/admin/users')).json.usuarios.find((u) => u.usuario === 'beto@camp.org.br').id
 check('excluir usuário blog', (await a.call(`/api/admin/users?id=${bid}`, 'DELETE')).status === 200)
+
+console.log('5b) Capa de vaga, WhatsApp das vagas, llms.txt')
+const capaR = await a.call('/api/admin/vagas/capa', 'POST', { titulo: 'Jovem Aprendiz Teste', empresa: 'Empresa X', area: 'Administrativo', local: 'Goiânia, GO', carga: '4h/dia' })
+check('Gerar capa devolve URL de imagem', capaR.status === 200 && /^https?:\/\//.test(capaR.json?.url || ''), JSON.stringify(capaR.json))
+check('Gerar capa sem título é recusado (400)', (await a.call('/api/admin/vagas/capa', 'POST', { titulo: '' })).status === 400)
+const anonCapa = await fetch(BASE + '/api/admin/vagas/capa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"titulo":"x"}' })
+check('Gerar capa exige login', anonCapa.status === 401 || anonCapa.status === 403, String(anonCapa.status))
+const vg = (await pub('/vagas-jovem-aprendiz')).text
+check('botões das vagas usam o WhatsApp das vagas (5562982177536)', vg.includes('wa.me/5562982177536?text=Ol%C3%A1!%20Quero%20me%20candidatar'))
+check('home usa o WhatsApp principal (5562999382284)', home2.includes('5562999382284'))
+check('llms.txt responde em texto', (await fetch(BASE + '/llms.txt')).headers.get('content-type')?.includes('text/plain'))
+check('robots libera GPTBot e ClaudeBot', /GPTBot[\s\S]*ClaudeBot/.test(await (await fetch(BASE + '/robots.txt')).text()))
+check('sitemap lista as vagas e o blog', (await (await fetch(BASE + '/sitemap.xml')).text()).includes('/vagas-jovem-aprendiz'))
 
 console.log('6) Troca de senha e bloqueio por tentativas')
 check('troca de senha exige a senha atual', (await a.call('/api/admin/password', 'POST', { atual: 'errada', nova: 'nova-senha-bem-forte' })).status === 400)
