@@ -696,7 +696,7 @@ button.btn{font-family:'Open Sans',sans-serif}
 .s2-facts dd{margin:2px 0 0;font:700 17px Quicksand,sans-serif;color:var(--ink)}
 .scfv2.is-closed .s2-img{filter:grayscale(.85)}
 .s2-img{position:relative;min-height:320px}.s2-img img{object-fit:cover}
-.igstrip{padding:6px 0 38px}
+.igstrip{padding:56px 0 38px}
 .igbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:16px 22px;background:#fff}
 .igic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#EAF1F5;color:var(--blue);flex:none}.igic svg{width:22px;height:22px}
 .igbox p{margin:0;flex:1;min-width:220px;display:flex;flex-direction:column}.igbox p b{color:var(--ink);font-size:16px}.igbox p span{font-size:14px;color:#4E5370}
@@ -734,3 +734,4 @@ button.btn{font-family:'Open Sans',sans-serif}
 /* foto do curso SCFV sempre colorida (sem filtro, sem tom de gradiente) */
 .s2-img::after{display:none}
 .scfv2.is-closed .s2-img{filter:none}
+.igstrip{padding-top:56px}
