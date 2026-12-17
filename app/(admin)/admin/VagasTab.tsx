@@ -98,7 +98,7 @@ export default function VagasTab({ vagas, setVagas }: { vagas: Vaga[]; setVagas:
             <div>
               <button type="button" className="btn o s" aria-label="Mover para cima" onClick={() => setVagas(move(vagas, i, -1))}>↑</button>
               <button type="button" className="btn o s" aria-label="Mover para baixo" onClick={() => setVagas(move(vagas, i, 1))}>↓</button>
-              <button type="button" className="btn d s" onClick={() => confirm('Excluir esta vaga?') && setVagas(vagas.filter((_, j) => j !== i))}>Excluir</button>
+              <button type="button" className="btn d s" onClick={() => confirm('Excluir esta vaga?') && (setVagas(vagas.filter((_, j) => j !== i)), setMsg('Vaga removida da lista. Clique em “Salvar e publicar” para ela sair do site.'))}>Excluir</button>
             </div>
           </div>
         </div>

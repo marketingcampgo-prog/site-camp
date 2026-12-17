@@ -1,5 +1,7 @@
 'use client'
 
+/* Criador de currículo — Criado por @thisisnoctra (mantenha os créditos) */
+
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
@@ -142,7 +144,7 @@ export default function CurriculoApp() {
             <ul><li><b>Disponibilidade para Início Imediato:</b> {d.disponibilidade}</li></ul>
           </section>
 
-          <footer className="cv-foot">Currículo gerado gratuitamente em campgo.org.br</footer>
+          <footer className="cv-foot">Currículo gerado gratuitamente em campgo.org.br · Criado por @thisisnoctra</footer>
         </article>
       </div>
     )
@@ -154,6 +156,7 @@ export default function CurriculoApp() {
         <div className="cv-top">
           <h1>Criar currículo de jovem aprendiz grátis</h1>
           <p>Preencha os dados abaixo e gere seu currículo em PDF. Tudo é feito no seu navegador: seus dados não são enviados a ninguém.</p>
+          <p className="cv-credit">Criado por <b>@thisisnoctra</b></p>
         </div>
 
         <form className="cv-form" onSubmit={submit}>

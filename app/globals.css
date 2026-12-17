@@ -772,3 +772,8 @@ body{padding-top:76px}
   .foot .fb{flex-direction:column;align-items:center;gap:10px;text-align:center;padding-bottom:96px}
   .foot .fb>*{text-align:center}
 }
+
+/* capa da vaga ocupa toda a largura do cartão */
+.vcard{overflow:hidden}
+.vcard .vcapa{max-width:none;width:calc(100% + 52px);margin:-26px -26px 18px;border-radius:0}
+.cv-credit{margin:6px 0 0;font-size:13px;color:#4E5370}
