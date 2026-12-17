@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 export const GET = handle(async (req) => {
   const { user, csrf } = await requireAuth(req)
   const content = await getAdminContent()
-  const base = { usuario: user.usuario, role: user.role, csrf, vagas: user.role === 'blog' ? [] : content.vagas }
+  const base = { usuario: user.usuario, nome: user.nome || '', role: user.role, csrf, vagas: user.role === 'blog' ? [] : content.vagas }
   return json(user.role === 'admin' ? { ...base, config: content.config, banners: content.banners } : base)
 })
 

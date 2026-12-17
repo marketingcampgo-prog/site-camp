@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
 
-interface User { id: string; usuario: string; role: 'admin' | 'vagas' | 'blog'; tfa: boolean; criado: string }
+interface User { id: string; usuario: string; nome: string; role: 'admin' | 'vagas' | 'blog'; tfa: boolean; criado: string }
 type Resp = { usuarios: User[] }
 
 export default function UsersTab() {
   const [users, setUsers] = useState<User[]>([])
   const [nome, setNome] = useState('')
+  const [assina, setAssina] = useState('')
   const [senha, setSenha] = useState('')
   const [role, setRole] = useState<'admin' | 'vagas' | 'blog'>('vagas')
 
@@ -26,17 +27,21 @@ export default function UsersTab() {
 
   async function create(e: React.FormEvent) {
     e.preventDefault()
-    await run(() => api<Resp>('/api/admin/users', 'POST', { usuario: nome, senha, role }), 'Usuário criado. Informe a senha inicial a ele: no primeiro acesso ele cadastrará o 2FA.')
-    setNome(''); setSenha('')
+    await run(() => api<Resp>('/api/admin/users', 'POST', { usuario: nome, nome: assina, senha, role }), 'Usuário criado. Informe a senha inicial a ele: no primeiro acesso ele cadastrará o 2FA.')
+    setNome(''); setAssina(''); setSenha('')
   }
 
   return (
     <section>
       <div className="box">
         <h2>Novo usuário</h2>
-        <p className="hint"><b>Administrador</b> altera tudo. <b>Vagas</b> altera somente as vagas. <b>Blog</b> altera somente o blog. No primeiro acesso, o usuário cadastra o próprio 2FA.</p>
+        <p className="hint"><b>Administrador</b> altera tudo. <b>Vagas</b> altera somente as vagas. <b>Blog</b> altera somente o blog e assina os posts com o “nome nos posts”. No primeiro acesso, o usuário cadastra o próprio 2FA.</p>
         <form className="row" onSubmit={create}>
           <div><label>Usuário (e-mail ou nome)</label><input type="text" required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="maria@camp.org.br" /></div>
+          <div>
+            <label>Nome que aparece nos posts</label>
+            <input type="text" value={assina} maxLength={80} onChange={(e) => setAssina(e.target.value)} placeholder="Ex.: Luiz Maximo" required={role === 'blog'} />
+          </div>
           <div>
             <label>Perfil</label>
             <select value={role} onChange={(e) => setRole(e.target.value as 'admin' | 'vagas' | 'blog')}>
@@ -53,11 +58,15 @@ export default function UsersTab() {
       <div className="box">
         <h2>Usuários</h2>
         <table>
-          <thead><tr><th>Usuário</th><th>Perfil</th><th>2FA</th><th /></tr></thead>
+          <thead><tr><th>Usuário</th><th>Nome nos posts</th><th>Perfil</th><th>2FA</th><th /></tr></thead>
           <tbody>
             {users.map((u) => (
               <tr key={u.id}>
                 <td>{u.usuario}</td>
+                <td>
+                  {u.nome || <span className="hint">—</span>}{' '}
+                  <button type="button" className="btn o s" onClick={() => { const n = prompt('Nome que aparece nos posts deste usuário:', u.nome); if (n !== null) run(() => api<Resp>('/api/admin/users', 'PUT', { id: u.id, nome: n }), 'Nome atualizado. Vale para os próximos posts salvos por ele.') }}>Editar</button>
+                </td>
                 <td>
                   <select value={u.role} onChange={(e) => run(() => api<Resp>('/api/admin/users', 'PUT', { id: u.id, role: e.target.value }))}>
                     <option value="vagas">Vagas</option>

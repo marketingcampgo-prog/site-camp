@@ -7,7 +7,7 @@ import { str } from '@/lib/validate'
 
 export const dynamic = 'force-dynamic'
 
-const publicView = (u: AdminUser) => ({ id: u.id, usuario: u.usuario, role: u.role, tfa: !!u.totp, criado: u.criado })
+const publicView = (u: AdminUser) => ({ id: u.id, usuario: u.usuario, nome: u.nome || '', role: u.role, tfa: !!u.totp, criado: u.criado })
 const isRole = (r: unknown): r is Role => ROLES.includes(r as Role)
 const passwordError = () => new HttpError(400, `A senha precisa ter ${MIN_PASSWORD} caracteres ou mais.`)
 const lastAdmin = () => new HttpError(400, 'Mantenha pelo menos um administrador.')
@@ -30,6 +30,7 @@ export const POST = handle(async (req) => {
   await saveUser({
     id: crypto.randomBytes(8).toString('hex'),
     usuario: name,
+    nome: str(body.nome, 80),
     role: body.role,
     pw: hashPassword(String(body.senha)),
     totp: null,
@@ -54,6 +55,7 @@ export const PUT = handle(async (req) => {
     if (str(body.senha, 100).length < MIN_PASSWORD) throw passwordError()
     target.pw = hashPassword(String(body.senha))
   }
+  if (body.nome !== undefined) target.nome = str(body.nome, 80)
   if (body.reset2fa) target.totp = null
   await saveUser(target)
   return json({ usuarios: (await listUsers()).map(publicView) })

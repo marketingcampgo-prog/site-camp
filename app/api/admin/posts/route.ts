@@ -20,9 +20,12 @@ export const GET = handle(async (req) => {
 })
 
 export const PUT = handle(async (req) => {
-  await requireAuth(req, { mutating: true, role: ['admin', 'blog'] })
+  const { user } = await requireAuth(req, { mutating: true, role: ['admin', 'blog'] })
   const body = await readJson(req)
   const post = cleanPost(body.post)
+  // A assinatura do post é o nome do usuário. O perfil Blog não consegue assinar como outra pessoa.
+  const assinatura = (user.nome || '').trim() || user.usuario
+  if (user.role === 'blog' || !post.autor.trim()) post.autor = assinatura
   if (await slugTaken(post.slug, post.id)) throw new HttpError(400, 'Já existe um post com esse endereço (slug). Troque o endereço.')
   await savePost(post)
   revalidateSite()

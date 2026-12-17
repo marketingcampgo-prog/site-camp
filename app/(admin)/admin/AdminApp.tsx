@@ -23,6 +23,7 @@ const TAB_LABEL: Record<TabKey, string> = {
 
 interface AdminData {
   usuario: string
+  nome?: string
   role: Role
   csrf: string
   vagas: Vaga[]
@@ -100,7 +101,7 @@ export default function AdminApp() {
       <header className="adm-head">
         <h1>Admin · CAMP Goiânia</h1>
         <div>
-          <span className="who">{data.usuario} · {isAdmin ? 'Administrador' : data.role === 'blog' ? 'Blog' : 'Vagas'}</span>
+          <span className="who">{data.nome || data.usuario} · {isAdmin ? 'Administrador' : data.role === 'blog' ? 'Blog' : 'Vagas'}</span>
           <a href="/inicio" target="_blank" rel="noopener noreferrer">Ver site ↗</a>
           <button type="button" onClick={logout}>Sair</button>
         </div>
@@ -121,7 +122,7 @@ export default function AdminApp() {
         {tab === 'lead' && isAdmin && <LeadsTab flash={flash} />}
         {tab === 'stat' && isAdmin && <StatsTab />}
         {tab === 'vag' && data.role !== 'blog' && <VagasTab vagas={vagas} setVagas={setVagas} />}
-        {tab === 'blog' && data.role !== 'vagas' && <BlogTab usuario={data.usuario} flash={flash} />}
+        {tab === 'blog' && data.role !== 'vagas' && <BlogTab usuario={data.nome || data.usuario} somenteBlog={data.role === 'blog'} flash={flash} />}
         {tab === 'usr' && isAdmin && <UsersTab />}
         {tab === 'me' && <AccountTab />}
       </main>

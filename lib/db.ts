@@ -91,6 +91,8 @@ export const ROLES: Role[] = ['admin', 'vagas', 'blog']
 export interface AdminUser {
   id: string
   usuario: string
+  /** Nome de exibição: é a assinatura dos posts do usuário de blog. */
+  nome?: string
   role: Role
   pw: { salt: string; hash: string }
   totp: { enc: string; last: number } | null
@@ -98,33 +100,40 @@ export interface AdminUser {
 }
 
 const USER_COLS = 'id,usuario,role,pw,totp,criado'
+const USER_COLS_NOME = 'id,usuario,nome,role,pw,totp,criado'
 
-export const listUsers = () =>
-  rest<AdminUser[]>('admin_users', { query: `?order=criado.asc&select=${USER_COLS}`, cache: 'no-store' })
+/** Lê usuários com a coluna "nome"; se o banco ainda não tem a coluna (schema 14 não executado), lê sem ela. */
+async function readUsers(query: string): Promise<AdminUser[]> {
+  try {
+    return await rest<AdminUser[]>('admin_users', { query: `${query}&select=${USER_COLS_NOME}`, cache: 'no-store' })
+  } catch {
+    return rest<AdminUser[]>('admin_users', { query: `${query}&select=${USER_COLS}`, cache: 'no-store' })
+  }
+}
+
+export const listUsers = () => readUsers('?order=criado.asc')
 
 export async function getUserById(id: string) {
-  const r = await rest<AdminUser[]>('admin_users', {
-    query: `?id=eq.${encodeURIComponent(id)}&select=${USER_COLS}`,
-    cache: 'no-store',
-  })
-  return r[0] || null
+  return (await readUsers(`?id=eq.${encodeURIComponent(id)}`))[0] || null
 }
 
 export async function getUserByName(usuario: string) {
-  const r = await rest<AdminUser[]>('admin_users', {
-    query: `?usuario=eq.${encodeURIComponent(usuario)}&select=${USER_COLS}`,
-    cache: 'no-store',
-  })
-  return r[0] || null
+  return (await readUsers(`?usuario=eq.${encodeURIComponent(usuario)}`))[0] || null
 }
 
-export const saveUser = (u: AdminUser) =>
-  rest('admin_users', {
-    method: 'POST',
-    query: '?on_conflict=id',
-    prefer: 'resolution=merge-duplicates,return=minimal',
-    body: u,
-  })
+export async function saveUser(u: AdminUser) {
+  const send = (body: AdminUser) =>
+    rest('admin_users', { method: 'POST', query: '?on_conflict=id', prefer: 'resolution=merge-duplicates,return=minimal', body })
+  try {
+    await send(u)
+  } catch (e) {
+    // Banco sem a coluna "nome" ainda: grava sem ela para não travar o painel.
+    const { nome: _ignorado, ...semNome } = u
+    void _ignorado
+    if (u.nome === undefined) throw e
+    await send(semNome as AdminUser)
+  }
+}
 
 export const deleteUser = (id: string) =>
   rest('admin_users', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(id)}`, prefer: 'return=minimal' })
