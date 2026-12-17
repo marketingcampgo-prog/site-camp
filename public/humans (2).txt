@@ -1,0 +1,6 @@
+/* EQUIPE */
+Desenvolvimento: @thisisnoctra
+Site: CAMP Goiânia (campgo.org.br)
+
+/* SITE */
+Stack: Next.js, React, TypeScript, Supabase, Vercel

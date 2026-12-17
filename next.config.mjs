@@ -37,6 +37,9 @@ const config = {
       { source: '/:slug(inicio|historia|jovem-aprendiz|contratar-jovem-aprendiz|vagas-jovem-aprendiz|scfv|melhor-idade|contato|criar-curriculo|admin).html', destination: '/:slug', permanent: true },
       { source: '/contrate-um-aprendiz', destination: '/contratar-jovem-aprendiz', permanent: true },
       { source: '/vagas', destination: '/vagas-jovem-aprendiz', permanent: true },
+      // Link antigo do curso gratuito (SCFV) → página nova.
+      { source: '/curso-gratuito', destination: '/scfv', permanent: true },
+      { source: '/curso-gratuito.html', destination: '/scfv', permanent: true },
       { source: '/curriculo', destination: '/criar-curriculo', permanent: true },
     ]
   },
